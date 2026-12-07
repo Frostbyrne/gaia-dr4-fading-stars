@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        job: ["spe 0","spe 1","spe 2","spe 3","spe 4","spe 5","lin 0","lin 1","lin 2","lin 3","lin 4","lin 5","lin 6","lin 7","lin 8","lin 9","lin 10","lin 11"]
+        job: ["spe 0","spe 1","spe 2","spe 3","spe 4","spe 5"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -4,7 +4,7 @@ TAP = "https://gea.esac.esa.int/tap-server/tap/async"
 COLS = ("source_id, ra, dec, l, b, parallax, parallax_error, pmra, pmdec, ruwe, ipd_frac_multi_peak, "
         "ipd_gof_harmonic_amplitude, phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag, bp_rp, "
         "radial_velocity, teff, logg, distance_gspphot, astrometric_excess_noise, "
-        "phot_variable_flag, phot_variable_best_class")
+        "phot_variable_flag, phot_variable_best_class, radial_velocity_error, pmra_error, pmdec_error")
 def q(adql):
     for k in range(10):
         try:

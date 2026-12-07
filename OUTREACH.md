@@ -54,3 +54,9 @@ For each grade-A object in `catalog/gold_new_dimming_events.csv`, submit: name "
 * Zenodo: enable the GitHub–Zenodo integration for this repo (needs Zenodo login) so the v1.0 release gets a DOI.
 * arXiv (astro-ph.SR): expand item 1 into a short paper (needs an endorsed arXiv account).
 
+
+## Email outreach (monitor, user-approved 2026-12-07)
+| 2026-12-07 | aavso@aavso.org | Ongoing long-duration dimming stars from Gaia DR4: possible monitoring targets | sent |
+| 2026-12-07 | atzanida@uw.edu (Tzanidakis, Gaia17bpp) | 76 new long-duration dimming stars from Gaia DR4 | sent |
+| 2026-12-07 | kenworthy@strw.leidenuniv.nl (ASASSN-21qj) | Gaia DR4 search: 76 new long-duration dimming stars | sent |
+| 2026-12-07 | zakamska@jhu.edu (ASASSN-24fw) | Gaia DR4: 76 new long-duration dimming stars | sent |
