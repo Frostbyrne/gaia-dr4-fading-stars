@@ -1,0 +1,17 @@
+name: hvs-stage1
+on: workflow_dispatch
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow pandas astropy
+      - run: python hvs/select_hvs.py src/GaiaSourceWithRv.sizes ${{ matrix.shard }} 16 hvs_${{ matrix.shard }}.parquet
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hvs-${{ matrix.shard }}
+          path: hvs_*.parquet
