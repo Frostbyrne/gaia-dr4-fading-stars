@@ -23,7 +23,7 @@ Everything is ready. You only need to log in, paste and upload, which takes abou
 - `rnaas.tex` (manuscript source)
 - `references.bib`
 - `fig1.pdf` (the single figure; RNAAS allows one figure or one table)
-- `rnaas.pdf` (compiled preview). Download it from the latest **rnaas-pdf** Actions artifact: https://github.com/Frostbyrne/gaia-dr4-fading-stars/actions/workflows/rnaas.yml
+- `rnaas.pdf` (compiled preview, committed in this folder; CI rebuilds it on every change to `rnaas/`, see the **rnaas-pdf** artifact at https://github.com/Frostbyrne/gaia-dr4-fading-stars/actions/workflows/rnaas.yml)
 
 ## Checklist
 - [ ] Main text under 1,500 words (it's about 900) and abstract under 150 words (144)
