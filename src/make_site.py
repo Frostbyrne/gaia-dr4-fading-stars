@@ -36,7 +36,7 @@ for gr, col, mk in (("A", "#2a78d6", "o"), ("B", "#eb6834", "^")):
     q = G[(G.grade == gr) & G.M_G.notna()]
     ax.scatter(q.bp_rp, q.M_G, s=46, c=col, marker=mk, edgecolors="#fcfcfb", linewidths=1.2, label=f"grade {gr} new dimming stars", zorder=3)
 for sid, lab in ((2241990009599974656, "M dwarf, 144 pc, ~8-yr event"), (420785642573832576, "M dwarf, >4-mag event"),
-                 (1624711296862985472, "Sun-like, 1 kpc above plane")):
+                 (728670102601913728, "Sun-like, 0.7 kpc above plane, warm dust")):
     q = G[G.source_id == sid]
     if len(q) and np.isfinite(q.M_G.iloc[0]):
         ax.annotate(lab, (q.bp_rp.iloc[0], q.M_G.iloc[0]), xytext=(9, 7), textcoords="offset points", fontsize=8, color="#0b0b0b")
@@ -72,20 +72,22 @@ body{{font-family:system-ui,sans-serif;max-width:1100px;margin:auto;padding:1em;
 .note{{color:#444;font-size:.92em}} table.grid{{border-collapse:collapse}} table.grid td,table.grid th{{border:1px solid #ccc;padding:2px 8px;text-align:center}}
 code{{background:#f2f4f7;padding:0 .3em}}</style></head><body>
 <h1>Gaia DR4 Fading Stars</h1>
-<p><b>The first all-sky, full-depth (G&nbsp;&lt;&nbsp;19) search of Gaia DR4 epoch photometry for long-duration stellar dimming events.</b>
+<p><b>To our knowledge (prior-art check, 6 Dec 2026), the first all-sky, full-depth (G&nbsp;&lt;&nbsp;19) search of Gaia DR4 epoch photometry for long-duration stellar dimming events.</b>
 From 403 million Gaia DR4 variability summaries we extracted 18,413 light curves, detected multi-visit dimming
-events with simultaneous G, BP and RP fading, removed scan, crowding and blend systematics, cross-matched SIMBAD, VSX and AllWISE, and
+events with simultaneous G, BP and RP fading, removed scan, crowding and blend systematics, cross-matched SIMBAD, VSX, the ASAS-SN variable catalogue, Gaia Science Alerts and AllWISE, and
 checked every candidate against independent ZTF photometry. <b>{len(G)} vetted new dimming stars</b>
-({(G.grade=='A').sum()} grade A, {(G.grade=='B').sum()} grade B) have no prior variability classification in SIMBAD or VSX.</p>
+({(G.grade=='A').sum()} grade A, {(G.grade=='B').sum()} grade B) have no prior variability classification in SIMBAD, VSX or the ASAS-SN variable catalogue, and no Gaia Science Alert. A further {int((C.known & C.grade.isin(['A','B'])).sum())} vetted dimmers turned out to be already catalogued; they are listed with flags in the full table.</p>
 <p>Downloads: <a href='https://github.com/Frostbyrne/gaia-dr4-fading-stars/blob/master/catalog/gold_new_dimming_events.csv'>gold catalogue (CSV)</a> &middot;
 <a href='https://github.com/Frostbyrne/gaia-dr4-fading-stars/blob/master/catalog/all_candidates.csv'>all {len(C)} candidates with flags</a> &middot;
 <a href='https://github.com/Frostbyrne/gaia-dr4-fading-stars'>code and reproduction</a></p>
-<h2>Highlights</h2><ul>
-<li><b>Gaia DR4 2241990009599974656</b>: an M dwarf at only 144 pc (ϖ = 6.95 ± 0.03 mas) with a WISE mid-IR excess (W2−W3 ≈ 1.1), which has been ~2.5 mag fainter for most of 2019–2023. It began fading in 2017 and is recovering in 2024–25: a decade-scale occultation of a nearby, dusty M dwarf.</li>
-<li><b>Gaia DR4 1624711296862985472</b>: a Sun-like star (M<sub>G</sub> ≈ 5) about 1 kpc above the Galactic plane, far from any star-forming region. It shows recurrent deep occultations (2 mag in 2015 and 2017 in Gaia, 4 mag in 2022 in ZTF) and a new deep dip in late 2025. A tentative mid-IR excess suggests warm dust, reminiscent of the collisional-debris system ASASSN-21qj.</li>
-<li><b>Gaia DR4 420785642573832576</b>: an M dwarf at ~420 pc that was quiescent for five years, then fell by more than 4 mag in Gaia G in late 2019 (2.5 mag in ZTF r, ~100 d). Its low luminosity excludes an R CrB star.</li>
-<li><b>Southern-sky events that only Gaia saw:</b> 5862234328699021056 (1.2 mag for ~1.5 yr, sharp ingress and slow egress) and 5878712713779448448 (1 mag for ~100–150 d).</li>
-<li><b>Multi-year symmetric events:</b> 4376494678749797760 (~5 yr, 0.5 mag) and 5692766567155688192 (~3 yr, V-shaped, deeper in BP), each flat before and after.</li></ul>
+<h2>Highlights (all new: no SIMBAD class, VSX/ASAS-SN entry, or Gaia alert)</h2><ul>
+<li><b>Gaia DR4 728670102601913728</b>: a Sun-like dwarf (M<sub>G</sub> ≈ 5.5, ϖ = 1.23 ± 0.02 mas) about 0.7 kpc above the Galactic plane, with a strong WISE mid-IR excess (W2−W3 ≈ 2.1, S/N 8.7) and recurrent deep occultations: up to 2.5 mag in Gaia (2017–2018) and 3.5 mag in ZTF (2019). Warm dust plus deep dimming far from any star-forming region is reminiscent of the planetary-collision debris system ASASSN-21qj.</li>
+<li><b>Gaia DR4 2241990009599974656</b>: an M dwarf at only 144 pc (ϖ = 6.95 ± 0.03 mas) with a mid-IR excess (W2−W3 ≈ 1.1). It faded from 2017, was ~2.5 mag faint through 2020–2023, and is recovering in 2024–25: a decade-scale occultation of a nearby, dusty M dwarf.</li>
+<li><b>Gaia DR4 420785642573832576</b>: an M dwarf at ~420 pc that was quiescent for five years, then dropped by more than 4 mag in Gaia G in late 2019 (2.5 mag in ZTF r, ~100 d). Its low luminosity rules out an R CrB star.</li>
+<li><b>Gaia DR4 6847340813826419200</b>: flat for five years, then a plunge of more than 3 mag at the end of DR4 (late 2019), still ~1.5–2 mag faint in sparse 2022 ZTF data.</li>
+<li><b>Southern-sky events that only Gaia saw:</b> 5862234328699021056 (1.2 mag for ~1.5 yr, sharp ingress and slow egress) and 5878712713779448448 (~1 mag for 100–150 d).</li>
+<li><b>Multi-year events with full recovery:</b> 4376494678749797760 (~5 yr, 0.5 mag), 5692766567155688192 (~3 yr, V-shaped, deeper in BP), 4193424820194687104 (2.5 mag deep, ~5 yr, stepwise recovery) and 4203056271558977408 (smooth 0.7-mag, ~3-yr dip in ZTF).</li>
+<li><b>Nearby M dwarf with deep dips:</b> 2536139400439072384 (91 pc, high proper motion, b = −63°) shows repeated 2–3 mag ZTF dips. An eclipsing-binary origin is not yet excluded.</li></ul>
 <p><img src="cmd.png" style="max-width:560px;width:100%" alt="Colour-absolute magnitude diagram of the searched candidates (grey), with grade A (blue circles) and grade B (orange triangles) new dimming stars"></p>
 <h2>Validation</h2>
 <ul><li><b>Known-event recovery:</b> Gaia17bpp, the 4.5-mag, multi-month occultation of a giant star, is recovered (pathway B), as a single event 4.4 mag deep.</li>

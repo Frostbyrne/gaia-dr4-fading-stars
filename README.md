@@ -2,7 +2,14 @@
 
 **This is an all-sky, full-depth (G < 19) search of Gaia DR4 epoch photometry for long-duration stellar dimming events, the occultations and "dipper" episodes that hide a star behind dust or a disk for weeks to years. Every candidate was then checked against independent ZTF photometry.**
 
-<!--HEADLINE-->
+> **Result (v1.0, 7 Dec 2026):** we found **76 new long-duration dimming stars** (41 grade A, 35 grade B; visually vetted). None of them has a prior variability classification in SIMBAD, VSX or the ASAS-SN catalogue, and none has a Gaia Science Alert. Most are confirmed by independent ZTF photometry. The candidates came from 18,413 Gaia DR4 light curves pre-selected out of 403 million variability summaries.
+> Highlights:
+> * **Gaia DR4 728670102601913728**, a Sun-like dwarf ~0.7 kpc above the Galactic plane with warm dust (W2−W3 ≈ 2.1) and recurrent 2.5–3.5 mag occultations.
+> * **2241990009599974656**, a dusty M dwarf at only 144 pc that has been dimmed by ~2.5 mag for most of a decade.
+> * **420785642573832576**, an M dwarf that dropped by more than 4 mag in 2019.
+> * **5862234328699021056** and **5878712713779448448**, southern-sky occultations that only Gaia saw.
+>
+> Validation: Gaia17bpp is recovered. Injection-recovery into 2,500 real light curves in two sky fields gives a false-positive rate of 0/2,500 and 74–89% recovery of 1–2 mag, ~300-day events. Scan, crowding and blend systematics were identified and removed.
 
 Website and gallery: **https://frostbyrne.github.io/gaia-dr4-fading-stars/**
 
@@ -17,13 +24,14 @@ Long, deep, non-periodic dimming of ordinary stars is rare and physically rich. 
 | 1b | Refinement: BP/RP correlation, Abbe, and excluding Gaia's YSO/AGN/Cepheid/RR Lyr/EB/microlensing classes. This leaves 12,269 (A) + 6,144 (B) sources | `src/refine.py` |
 | 2 | Extract their epoch photometry by **HTTP range reads of only the needed row groups/columns** of the 7 TB bulk `EpochPhotometry` parquet. The archive DataLink was overloaded at the time | `src/extract_lc.py`, `src/index_epoch.py` |
 | 3 | Event detection. The baseline is the brightest 35% of epochs. A dimmed epoch is ΔG > max(0.2, 5σ). An event is a run of consecutive dimmed epochs spanning ≥ 3 distinct Gaia visits, with BP **and** RP dimmed > 0.1 mag in the same transits, a quiet baseline (rms < 0.05), no large brightenings and depth > 0.3 | `src/events.py` |
-| 4 | Cross-checks: SIMBAD (Harvard mirror), AAVSO VSX, AllWISE (IRSA), and **ZTF DR light curves** (IRSA) for every candidate | `src/xcheck.py` |
+| 4 | Cross-checks: SIMBAD (Harvard mirror), VSX and ASAS-SN variables (Harvard VizieR mirror), Gaia DR4 science alerts, AllWISE (IRSA), and **ZTF DR light curves** (IRSA) for every candidate | `src/xcheck.py`, `src/revsx.py` |
 | 5 | Systematics flags (EPSL/commissioning epochs, synchronous neighbours, blends via RUWE/IPD, bulge/MC crowding), known-class removal, and tiers | `src/classify.py` |
 | 6 | Visual vetting of every Tier 1–3 object (A/B/C), catalogue and site | `data/vetting.csv`, `src/make_site.py` |
 
 ### Validation
 * **Known-event recovery.** Gaia17bpp (Gaia DR4 1824311896201873920) is recovered as a single 4.4-mag event with a 0.01-mag quiet baseline.
-* **Injection-recovery** into real, ordinary DR4 light curves, run through the whole selection chain. Results are on the website and in `catalog/injection_recovery.csv`.
+* **Injection-recovery** into 2,500 real, ordinary DR4 light curves in two fields (a high-latitude field and a Galactic-plane field), run through the whole selection chain. The false-positive rate is 0. Recovery is 74% / 89% for 1 / 2 mag events lasting ~300 d, 34–51% at ~100 d, and 13–31% for shallow 0.3–0.5 mag events (lost at the skewness pre-selection). Events shorter than ~100 d are not recovered by design (≥ 3 Gaia visits are required). See `catalog/injection_recovery.csv`.
+* **Known-object leakage check.** The AAVSO VSX API started returning a bot-verification page mid-run, so VSX was re-queried through the Harvard VizieR mirror (B/vsx). The ASAS-SN variable catalogue (II/366) and the Gaia DR4 `science_alerts` table were added. 17 vetted dimmers turned out to be previously catalogued and were removed from the gold list.
 * **Systematics found and removed.** There is a strong excess of synchronous "events" at the start of the mission (t < 1730 d, the Ecliptic Pole Scanning Law period) and in crowded bulge and Magellanic Cloud fields.
 * **Independent confirmation.** A candidate counts as ZTF-confirmed only if the dimming is *sustained*: nightly medians fainter than max(0.3 mag, 5σ) on ≥ 3 consecutive observed nights spanning ≥ 5 days. That rules out eclipses lasting hours.
 

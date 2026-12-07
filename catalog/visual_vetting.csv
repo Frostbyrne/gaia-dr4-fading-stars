@@ -1,0 +1,173 @@
+source_id,grade,morph,note
+183095520983731968,A,onset of persistent deep dimming,Quiet in Gaia 2014-2019; deep (1-2.5 mag) irregular dimming starts late 2019 and persists through 2025 in ZTF
+254926276325948672,A,episodic dipper,Gaia dips 2017-2018; ZTF 0.5-1 mag dimming episodes 2019-2020 then quiescent
+420785642573832576,A,single deep occultation,Quiescent for 5 yr then >4 mag drop in late 2019 (Gaia) confirmed by ZTF (2.5 mag ~100 d) with secondary dips 2020; red; RCB-like or occultation
+1827381114128977792,C,short dips,Only brief isolated ZTF dips; eclipse-like
+2004351943024767488,B,single long dip,Gaia 0.8 mag dip in 2016 lasting ~100 d; ZTF coverage sparse
+2007417828121323904,B,episodic dipper,Repeated deep (1-2 mag) days-long ZTF dips 2018-2025; Gaia quiet
+2014174945543452544,A,recurrent dipper,Gaia low state in 2014-15 recovering; ZTF recurrent 0.5-1 mag dimming episodes 2020-2025
+2020120451598884864,A,long occultation + recurrence,~300 d 1-1.5 mag dimming episode 2018-2019 seen by both Gaia and ZTF on a flat baseline; new dip in 2025
+2047526496178076288,A,episodic long dips,ZTF dimming episodes 2018 (0.4 mag) and 2022 (0.7 mag ~100 d) on flat baseline; Gaia shallow dips
+2060691773531487744,B,episodic dipper,Gaia early low state; ZTF ~1 mag dip 2024-2025; Cygnus; IR excess (probable YSO)
+2060736239342861184,A,recurrent deep dipper,Gaia ~2 mag ~300 d dip 2015-16; ZTF deep (2-3 mag) dipping episodes 2019 2021 2024-25; Cygnus; IR excess
+2060855020951675136,A,quasi-periodic long occultations,ZTF shows near-annual 1-1.5 mag U-shaped dips ~100 d long 2021-2025; Gaia early dip; Cygnus
+2925272508434366848,C,noisy,Faint; ZTF sparse/noisy
+2936831124418674944,B,multi-year shallow dip,Gaia slow fade 2019 then ZTF smooth 0.35 mag dip 2019-2021 recovering 2022; blue star (possible Be-disk variability)
+2946310495198278400,C,noisy fade,Slow fade with large ZTF scatter
+3127346046786473984,A,multi-year fading,ZTF smooth 1.2 mag fade 2020-2023 then plateau; Gaia recovery at start; IR excess; Monoceros
+3132402146707572992,C,noisy,Faint; large ZTF scatter
+3352157657399079936,B,irregular dimming,Irregular 1-1.5 mag ZTF variability with Gaia dips; IR excess (probable YSO)
+4073309295212689664,B,dip at DR4 end,Gaia 0.5 mag dip in late 2019 confirmed in ZTF; later 0.3 mag variations
+4081003711922693632,C,slow trend,Slow 0.3 mag fade in ZTF; possibly calibration
+4121368673603890048,A,multi-year occultation,Gaia shows 1 mag fade beginning 2018; ZTF finds the star near minimum in 2019 and slowly recovering through 2025 (~7-yr event)
+4126352244394071040,B,step fade,0.3 mag step fade in 2019 persisting through 2025
+4173527306185613056,C,eclipsing binary,Narrow periodic eclipses
+4184605603070428032,A,single long dip,Smooth 0.8 mag ~1-yr dip 2022-2023 in ZTF g and r; X-ray source 1RXS J192747.5-142925
+4239741678796540800,A,single deep occultation/low state,Flat for 4 yr then 3.5-4 mag dip in 2019 lasting ~150 d with smooth recovery; seen by Gaia and ZTF; blue; SIMBAD CV? (probable VY Scl-type low state)
+4288533164426340608,B,multi-year low state,Faint (G~20): Gaia fades by 1 mag 2015-2018; ZTF shows recovery by 1 mag in 2022
+4318452387689071360,A,recurrent dipper,Repeated 0.5-1 mag ZTF dips 2018-2025 in g and r; IR excess
+5716598623423949312,B,episodic dips,Gaia early dips; short ZTF dips
+5717209122952725120,B,slow fade,Gradual ~1 mag fade 2018-2025 in ZTF g; noisy
+5862234328699021056,A,single long occultation,Flat G=16.7 for 2 yr then 1.2 mag asymmetric dimming lasting ~1.5 yr (sharp ingress 2016.5; gradual egress to 2018); deeper in BP; southern sky (no ZTF)
+5878712713779448448,A,single long occultation,Flat for 3 yr then ~1 mag dip lasting 100-150 d in 2017-2018 then flat; southern sky (no ZTF)
+675055059478049152,C,noisy,Faint (G~20.5); noisy
+1832649595894549120,A,persistent step fade,Quiet for 5 yr then 0.35 mag fade in 2019 seen by Gaia and ZTF; remains faint through 2025
+1843788125410748672,B,smooth long-period variation,Smooth ~0.6 mag quasi-periodic variation (P~3 yr) in ZTF; Gaia fade at end
+1989970949407334912,C,marginal,No convincing event
+2001148477231604480,A,single long dip,0.8 mag ~200 d dip in 2017-2018 on a flat baseline (Gaia); ZTF confirms quiescence after 2018
+2699017269112400256,A,recurrent dipper,Gaia fade at end of DR4; ZTF recurrent 0.5-1 mag dimming episodes 2018-2025
+3031091637797591552,A,single long dip,Smooth 0.4-0.5 mag year-long dip in 2016 (Gaia); slow fade in ZTF afterwards
+3105141199006289920,C,noisy,Faint; noisy
+3126274705846457088,C,marginal,Only a short shallow ZTF dip
+3215113806553965952,A,large persistent fade,Bright (G=14) star quiet 2014-2018 then fades 0.4 mag in Gaia and continues to ~1.3-1.4 mag below baseline in ZTF by 2021 remaining faint through 2024; Orion direction
+3352582992300118912,C,known variable,V* EZ Gem (known variable)
+3374042607415254016,B,episodic deep dips,Gaia ~2 mag dips 2018-2019; sparse ZTF variability
+3399323746993904256,C,marginal,Shallow few-epoch Gaia dip
+4105912112762696576,C,eclipse-like,Brief isolated dips; probable eclipsing binary
+4113604742793468928,B,slow large variability,Gaia low state 2015; ZTF slow 0.8 mag variations
+4319459265426152704,C,eclipse-like,Single short dip; probable eclipsing binary
+4322299059128223104,B,shallow dip,Gaia ~0.5 mag dip 2018 with shallow ZTF counterpart
+4376494678749797760,A,multi-year occultation,G=15: flat 2014-2018 then 0.5 mag fade (Gaia); ZTF shows minimum 2019-2020 and full recovery by 2021-2024 (~5-yr symmetric event)
+5187073750461864960,C,noisy,Faint irregular variable
+5615376376075806720,C,marginal,No convincing event
+5692766567155688192,A,multi-year occultation,G=15.1: smooth symmetric V-shaped 0.5 mag dip spanning ~3 yr (2016-2019) deeper in BP; flat before and after (ZTF confirms recovery)
+6767887423546081024,C,marginal,Slight trend only
+154969773023836672,B,shallow multi-year dip,Gaia dip at end; ZTF shallow 0.3 mag dip 2019-2022 with recovery; Taurus
+201799588159953152,B,fade,ZTF 0.6-0.8 mag fainter 2022-2025 than 2018-2019; sparse
+418466188435084288,A,multi-year dimming with dips,Gaia early dip; ZTF 0.5 mag slow dimming 2020-2023 with superposed dips then recovery 2024
+419164481395775872,A,episodic deep dips,G=15.2: ZTF dips of 1.5 mag (2018) and ~1 mag (2022) plus shallow fade
+431204923995509632,B,episodic dips,Repeated 0.5-1 mag Gaia dips 2017-18; short ZTF dips
+509631855763639808,A,single long occultation,G=16.6 flat for 4 yr then 1-1.5 mag ~200-d dip 2018-2019 with recovery; seen by Gaia and ZTF
+1624711296862985472,A,recurrent deep occultations,G=16.2 at high Galactic latitude: Gaia 2 mag dips 2015 and 2017; ZTF recurrent dips incl. 4 mag dip in 2022 and a deep dip ongoing in late 2025
+1971961704868504192,A,episodic long dips,Gaia 1 mag dip 2019; ZTF 0.6 mag ~100-d dip 2021
+1981089266289531264,A,single long occultation,2 mag ~250-d dip in 2015-2016 then recovery (pre-ZTF; Gaia only); ZTF flat afterwards
+2008859837615438592,A,multi-year deep dimming,G=16.1 flat 2014-2019 then sharp 1.5 mag fade at end of DR4; ZTF shows deep (to 2.5 mag) dimming episodes 2019-2023 and recovery by 2024; Cepheus
+2011938745054564096,A,recurrent deepening dips,Gaia flat then 1 mag dimming 2019; ZTF near-annual deep dips (1-3 mag) growing deeper in 2024-2025
+2012896625841892736,C,sparse,Sparse ZTF; minor Gaia dips
+2061184560884198784,A,single deep occultation,~4 mag ~50-d dip in 2018 on a flat Gaia baseline; ZTF sparse but consistent; Cygnus
+2061363785601201280,A,recurrent occultations,Gaia 1.5 mag dip 2017; ZTF dips 2019 (0.5 mag) and 2022 (2.5 mag ~100 d) and 2025; Cygnus
+2200035287286299904,A,single long dip,~1 mag ~150-d dip 2018-2019 on flat Gaia baseline; ZTF sparse
+2216259719528247808,B,dip,ZTF 1.5 mag dip at start (2018) recovering; noisy Gaia
+2241990009599974656,A,decade-scale deep dimming,G=16.5: slow fade from 2017 accelerating to >2 mag by 2020 (Gaia); ZTF shows ~2.5 mag-deep minimum 2020-2023 and recovery beginning 2024-2025 (~8-yr event)
+2920433832635823744,A,single deep occultation,G=17.4 flat for 5 yr then 2.5 mag dip in late 2019 (Gaia) with ZTF tracing the recovery in 2020
+3032946720071655424,A,single deep occultation,3 mag ~50-d dip in 2017 on a flat baseline; ZTF flat later; Gaia-ESO survey target (GES J07164878-1318016)
+3334268775009630976,A,recurrent dipper,ZTF recurrent 1-1.5 mag dips 2019-2025; Orion direction (probable YSO)
+3449619600737483136,B,long low state,Gaia dimming 2018-2019; ZTF shows 1 mag recovery in 2021 from a prolonged low state
+3454646847074168576,A,ongoing slow fade,ZTF steady 1.3 mag fade in g and r from 2019 through 2025 (ongoing)
+4200288869437955584,B,short dip,Gaia 0.5 mag dip 2018; ZTF flat
+4268161928427994624,C,noisy,No clear event
+4498863485336982272,C,known variable,ATLAS-catalogued variable (ATO J272.5952+15.6881); quasi-periodic
+5613301567582015488,A,recurrent long dips,Gaia 1.5 mag dip 2015-2016; ZTF 1.5 mag dip 2021
+5620062219758159360,C,marginal,Minor Gaia dip; ZTF flat
+5719121487212684288,A,single occultation (bright),G=14.3: flat except one ~0.7 mag dip lasting 60-100 d in 2017; ZTF flat afterwards
+6043629734123983360,A,long dip,Gaia 0.6 mag fade 2018-2019; ZTF shows the minimum 2018-2019 and recovery by 2021; Upper Sco direction (probable YSO)
+6055847232492977408,B,fade at DR4 end,G=15.5 flat for 5 yr then 0.4 mag fade in 2019; southern (no ZTF)
+194368573182011008,C,noisy,No clear event
+443453449168206464,A,single deep occultation,Flat except a smooth 2.5 mag ~200-d dip in 2020 (ZTF g and r); small Gaia dips 2018
+728670102601913728,A,recurrent deep dips (bright),G=14.8 at high Galactic latitude: repeated Gaia dips up to 3 mag in 2017-2018 and a ZTF dip to 18 mag in 2019
+1346184793726106368,C,early low state,Low state at mission start only (EPSL-like)
+1834241065944019584,C,trend,Gradual brightening only
+2010421002384153472,C,early low state,Low state at mission start only
+2163782602213395328,A,single deep occultation,Flat except ~1 mag Gaia dip in late 2019 confirmed by ZTF as a ~2.5 mag ~80-d dip
+2255586604747218176,C,flat,No convincing event
+2536139400439072384,A,recurrent deep dips,G=15.8 at high Galactic latitude (b~-63): Gaia 1 mag dip 2019; ZTF repeated 2-3 mag dips 2018-2020 and later
+3055743474462966784,C,noisy,Faint; noisy
+3404156787791767680,B,dipper,Repeated 0.5-1 mag ZTF dips; Taurus direction (probable YSO)
+3425457489116722432,C,short dips,Short ZTF dips only
+3430894715854161408,A,multi-year deep occultation,G=16.6 quiet 2014-2018 then fades by >3.5 mag by late 2019 (Gaia); ZTF tracks the minimum near G~20.5 in 2019-2020 and slow recovery to baseline by 2024-2025 (~6-yr event)
+4082117822140976000,C,early low state,Low state at mission start only
+4141918197992018432,B,slow shallow dip,0.4 mag fade 2019-2022 with recovery
+4161214523990785536,A,single deep dip,G=17.9 flat for 5 yr then >1.5 mag dip at end of DR4 (2019) confirmed by ZTF
+4193424820194687104,A,multi-year deep occultation,G=17.2: gradual fade 2016-2017 then 2.5 mag deep minimum in 2018 (Gaia+ZTF) followed by stepwise recovery through 2020-2021 (~5-yr event)
+4203056271558977408,A,multi-year smooth occultation,Smooth symmetric 0.6-0.7 mag dip lasting ~3 yr (2020-2024) in ZTF g and r on a flat baseline
+4212743381244623232,C,flat,No convincing event
+4290646661981212032,C,early low state,Low state at mission start only
+4296045268408315264,B,single short-long dip,Single 1.2 mag dip in early 2015 (few visits) then flat through 2025
+4298674750442533504,C,noisy,Faint; noisy
+4323255015764668672,B,frequent dips,Frequent short 1-2 mag ZTF dips (dipper-like)
+4345267650869543808,C,noisy,Noisy
+4506213720576332032,C,noisy,Faint; noisy
+4536989016669854592,A,multi-year dimming (bright),G=13.5: 0.4 mag fade in 2018-2019 (Gaia) with ZTF dimming episode 2019 and recovery after 2021
+5597923523081276928,A,long dip,Gaia 0.5 mag fade at end of DR4; ZTF finds a ~2 mag low state in 2021 then recovery in 2022
+5620414338353291776,C,noisy variable,Irregular low-amplitude variability
+5651378372498384896,C,marginal,Shallow
+5653665086101880320,C,noisy,Faint; noisy
+6847340813826419200,A,single deep occultation (ongoing at DR4 end),G=16.4 flat for 5 yr then plunges by >4 mag in late 2019; sparse ZTF in 2022 still ~1.5-2 mag below baseline
+35735987624247936,B,multi-year fade and recovery,Irregular Gaia variability; ZTF 1 mag multi-year fade and partial recovery
+283619780299286656,C,irregular,Irregular YSO-like variability
+303383780985633920,C,known/irregular,VHK 48; smooth irregular variability
+905031110566816512,C,AGN-like,Faint high-latitude irregular variable (possible AGN)
+942110460882853376,C,trend,Brightening trend only
+2031724044526120704,A,sudden onset of persistent deep dimming,G=17 flat for 4.5 yr then abrupt 2 mag drop in 2018; ZTF shows it remaining ~1.5 mag below baseline with irregular variability through 2025 (>7 yr ongoing)
+2356379935176871936,C,noisy,Faint; noisy
+2441139839157178112,C,noisy,Faint; noisy
+3002178570789362432,B,UXor-like irregular deep dimming,Large irregular dimming episodes in Gaia and ZTF (to 3-4 mag); CMa/Mon direction (probable YSO)
+3191588415248622336,C,noisy,Faint; noisy
+3359008130235569664,C,noisy,Faint; noisy
+3375210671016297472,B,dipper,Frequent deep irregular ZTF dips (probable YSO)
+4084649859982899712,C,slow trend,Faint slow trend
+4187276110656897280,C,noisy,Faint; noisy
+4238015479902693248,B,multi-year shallow dip,ZTF ~0.8 mag (g) dip 2019-2022 with recovery
+4286581939294454528,A,increasingly frequent deep dips,ZTF deep (2-3 mag) dips becoming more frequent 2021-2025; Gaia dips 2015
+4484756437614347904,C,trend,Brightening trend only
+5615470693558055808,A,recurrent long fades,G=16.8: 0.6 mag fade 2017-2019 (Gaia) with recovery 2019-2021 then a new deeper (>1 mag) fade 2022-2025 in ZTF
+6232288607840091136,C,noisy,Faint; noisy
+6896305429568295552,C,marginal,Slow shallow G trend
+242505192246336384,C,noisy,Faint irregular
+275235767923804672,A,decade-scale slow dimming (bright),G=14.3: steady 0.7 mag fade 2014-2019 (Gaia); ZTF shows minimum in 2019 and recovery 2020-2022
+303266442475048064,C,irregular,Faint irregular (LGGS source)
+509431675931638144,B,slow fade then brightening,Gaia slow 0.6 mag fade 2015-2019; ZTF dips then 1 mag brightening by 2024
+1305306570610306048,C,noisy,Faint; brightening trend
+1460586092376958848,C,sparse,Sparse
+1802371141593217408,B,long fade,Faint: ~1 mag fade 2020-2025 in ZTF
+1803004490358176256,A,long dimming with recovery,Gaia 0.5 mag fade 2017-2019; ZTF shows the minimum in 2018 and ~1 mag recovery through 2020-2025
+1852180250986741888,C,shallow,Faint shallow variability
+2059861646571846528,A,two long events,Gaia shows recovery by 0.7 mag from a prolonged low state (2014-2018); ZTF shows a smooth 0.5 mag dip 2020-2022 with recovery; Cygnus
+2076438777197581696,C,noisy,Faint; noisy
+2452785080339784960,C,noisy,Faint; noisy
+2610293144675796096,B,early long dip,Gaia 0.5 mag low state 2015-2016 recovering; sparse ZTF
+2698173741829957888,B,large irregular dimming,2 mag irregular low/high states in Gaia and deep ZTF dips 2020-2022 (possible YSO)
+2936108878423669120,C,noisy,Faint; noisy
+2943246396807562496,C,noisy,Faint; noisy
+3106962986691393664,C,noisy,Faint; noisy
+3206183573113125632,C,artefact,G and BP behave inconsistently (likely blend artefact)
+3766457177792912256,C,noisy,Faint; sparse
+4075209423099330688,C,AGN-like,NVSS radio source; slow variability (possible AGN)
+4075468525577581568,C,irregular,Faint irregular
+4083744824477140608,B,dip,ZTF 0.8 mag dip 2020-2021 with recovery
+4084921649810794624,C,irregular,Faint irregular
+4134364072075835904,C,irregular,Irregular low-amplitude dips
+4199424786430213632,C,irregular,Faint irregular
+4202060453247077888,B,dip plus slow variations,Gaia ~1 mag dip at DR4 end confirmed in ZTF (2019) followed by slow 0.5-1 mag variations
+4233698217429144064,C,irregular,Faint large irregular variability (possible AGN/YSO)
+4238597366363563136,C,irregular,Faint irregular
+4250643645822287616,C,irregular,Faint irregular
+4290981463276852224,B,shallow long dip,Gaia 0.6 mag dip 2018-2019 with recovery; sparse ZTF
+4294888547776260864,C,trend,Faint slow trend
+4297304548483731968,C,irregular,Faint slow irregular
+4325707480746586624,C,artefact,G inconsistent with BP/RP (blend artefact)
+4531984245905116800,C,transient,"Outburst then fade (transient-like), not a dimming event"
+5698827796795072640,B,end of long low state,Gaia shows 1 mag recovery in 2017 from a low state; ZTF flat afterwards
+5711529806101098624,C,known variable,ATLAS-catalogued variable (ATO J118.9960-21.6719); long fade and recovery
+6251702620233356672,C,artefact,G inconsistent with BP/RP
+6709826784331458048,C,artefact,G-only variation (BP/RP flat)

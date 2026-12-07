@@ -8,7 +8,7 @@ Flags (any -> not Tier 1/2):
   blend       RUWE > 1.4 or ipd_frac_multi_peak > 10 (resolved/partially resolved neighbour) .
   crowded     (|b|<3 & |l|<30) or (|b|<10 & |l|<20) [bulge], or within 8 deg of LMC / 4 deg of SMC centres.
 Tier 2 (Gaia-only, no ZTF coverage) additionally needs G<18, quiet rms<0.02 mag, >=5 visits in event, depth>=0.5.
-Known:        SIMBAD otype or VSX type indicates an established class (EB, YSO, LPV, RCB, Be, ...).
+Known:        a Gaia Science Alert on the source (DR4 science_alerts), SIMBAD otype, VSX type (VizieR B/vsx) or ASAS-SN variable type (II/366) indicates an established class.
 IR excess:    AllWISE W1-W2 > 0.3 mag (warm dust) with S/N>5 in both.
 ZTF confirm:  sustained dip: nightly-median ZTF mag fainter than baseline+max(0.3,5 sigma) on >=3 consecutive
               observed nights spanning >=5 d (rejects hours-long eclipses), catflags==0, magerr<0.2.
@@ -61,7 +61,12 @@ KNOWN_OT = ("EB*", "Y*O", "Y*?", "TT*", "Or*", "Ae*", "Em*", "Be*", "LP*", "Mi*"
 GENERIC_VSX = ("", "VAR", "MISC", "RS", "nan")  # 'RS' here = Gaia DR3 automated rotation label, weak
 S["simbad_otype"] = S.simbad_otype.fillna("").astype(str)
 S["vsx_type"] = S.vsx_type.fillna("").astype(str)
-S["known"] = S.simbad_otype.isin(KNOWN_OT) | ~S.vsx_type.str.strip().isin(GENERIC_VSX)
+S["asassn_type"] = S.get("asassn_type", pd.Series("", index=S.index)).fillna("").astype(str)
+_al = pd.read_parquet(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "alerts", "ScienceAlerts_001.parquet"))
+_mx = pd.read_parquet(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "alerts", "AlertsMixedinSourceids_001.parquet"))
+_amap = dict(zip(_al.source_id, _al.name)); _amap.update({m: "mixed-in:" + str(a) for a, m in zip(_mx.alert_source_id, _mx.mixed_in_source_id)})
+S["gaia_alert"] = S.source_id.map(_amap).fillna("")
+S["known"] = (S.gaia_alert != "") | S.simbad_otype.isin(KNOWN_OT) | ~S.vsx_type.str.strip().isin(GENERIC_VSX) | ~S.asassn_type.str.strip().isin(("", "VAR", "nan"))
 S["ir_excess"] = ((S.aw_w1mpro - S.aw_w2mpro) > 0.3) & (S.aw_w1snr > 5) & (S.aw_w2snr > 5)
 S["ztf_cov"] = (S.ztf_n_g.fillna(0) + S.ztf_n_r.fillna(0)) > 40
 import os
