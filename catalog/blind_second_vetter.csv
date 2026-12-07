@@ -1,0 +1,49 @@
+blind_id,grade,reason
+obj_00,A,gradual ~0.5 mag fade all Gaia bands; ZTF shows dim state and recovery
+obj_01,C,steady with short eclipse-like dips only
+obj_02,B,faint ~0.5 mag fade at Gaia end; ZTF recovery; noisy
+obj_03,B,~1 mag dip early in G/BP; RP inconsistent; ZTF flat
+obj_04,B,faint ~0.7 mag dip ~57600; noisy RP and ZTF
+obj_05,C,large-amplitude irregular variable; no steady baseline
+obj_06,A,recurrent ~0.5-0.8 mag dimmings in Gaia and ZTF
+obj_07,C,faint-source scatter; Gaia unusable
+obj_08,C,isolated short dip only
+obj_09,A,~1.3 mag dimming over ~600 d all bands; steady baseline
+obj_10,C,very faint; brightening then fade; noisy
+obj_11,B,small Gaia dip; ZTF sustained ~0.6 mag fade but sparse
+obj_12,B,~0.5 mag Gaia dip ~57850; ZTF only short dips
+obj_13,C,short dips only in ZTF; Gaia flat
+obj_14,A,Gaia fade ~0.4 mag; recurrent ZTF dimmings 0.5-1 mag
+obj_15,B,Gaia dip in last epoch only; ZTF modest fade
+obj_16,B,~0.5 mag dimming in Gaia and ZTF; unsteady faint baseline
+obj_17,A,~0.8 mag Gaia fade all bands; recurrent ZTF dimmings
+obj_18,B,~1 mag Gaia fade at end; faint and noisy; sparse ZTF
+obj_19,A,recurrent weeks-long ~0.5-1 mag dimmings in ZTF; matching Gaia dip
+obj_20,A,~0.7 mag dimming all bands confirmed by ZTF ~58750; flat baseline
+obj_21,C,flat; outliers only; tiny ZTF dip
+obj_22,A,~0.5 mag dimming all bands at Gaia end; steady baseline; no ZTF
+obj_23,B,faint ~1 mag gradual G fade; noisy BP/ZTF
+obj_24,C,artefact; G inconsistent with BP/RP
+obj_25,A,~0.4 mag fade all Gaia bands; ZTF sustained drop
+obj_26,B,gradual fade G ~0.4 BP ~0.7; noisy
+obj_27,A,deep >2 mag long fade all bands; ZTF confirms and recovers
+obj_28,C,short low-amplitude dip only
+obj_29,A,~2.5 mag ~100 d dimming all bands; ZTF confirms
+obj_30,B,faint Gaia dip; ZTF slow fade; noisy
+obj_31,C,very faint; brightening; scatter
+obj_32,A,~1 mag Gaia dip all bands early; ZTF dimming at end
+obj_33,C,large-amplitude irregular variability; no steady baseline
+obj_34,A,bright ~0.5 mag fade all bands; ZTF dim then recovery
+obj_35,B,mild Gaia dimming; ZTF dimming episodes early
+obj_36,B,faint Gaia fade; ZTF dim state ends with ~0.8 mag rise
+obj_37,C,faint; low-amplitude wiggles; Gaia brightening
+obj_38,C,very faint noise
+obj_39,C,artefact; G inconsistent with BP/RP; brightening
+obj_40,A,recurrent dimmings; Gaia early dip; ZTF long ~0.5 mag fade
+obj_41,C,short dips only
+obj_42,C,flat; minor scatter
+obj_43,A,~1.2 mag Gaia dimming with recovery; recurrent ZTF dimmings
+obj_44,A,~3 mag dimming all bands; ZTF confirms recovery
+obj_45,A,~0.7 mag ZTF dimming ~1.5 yr in both bands; steady baseline
+obj_46,B,~0.3-0.4 mag gradual fade; mild ZTF dip
+obj_47,C,faint; brightening trend; scatter

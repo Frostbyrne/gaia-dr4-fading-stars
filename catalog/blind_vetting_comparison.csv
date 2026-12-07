@@ -1,0 +1,49 @@
+source_id,grade_vetter1,grade_vetter2_blind,reason
+4376494678749797760,A,A,gradual ~0.5 mag fade all Gaia bands; ZTF shows dim state and recovery
+3425457489116722432,C,C,steady with short eclipse-like dips only
+6043629734123983360,A,B,faint ~0.5 mag fade at Gaia end; ZTF recovery; noisy
+4290646661981212032,C,B,~1 mag dip early in G/BP; RP inconsistent; ZTF flat
+2004351943024767488,B,B,faint ~0.7 mag dip ~57600; noisy RP and ZTF
+3375210671016297472,B,C,large-amplitude irregular variable; no steady baseline
+254926276325948672,A,A,recurrent ~0.5-0.8 mag dimmings in Gaia and ZTF
+1305306570610306048,C,C,faint-source scatter; Gaia unusable
+4319459265426152704,C,C,isolated short dip only
+5862234328699021056,A,A,~1.3 mag dimming over ~600 d all bands; steady baseline
+2356379935176871936,C,C,very faint; brightening then fade; noisy
+201799588159953152,B,B,small Gaia dip; ZTF sustained ~0.6 mag fade but sparse
+4105912112762696576,C,B,~0.5 mag Gaia dip ~57850; ZTF only short dips
+4323255015764668672,B,C,short dips only in ZTF; Gaia flat
+3334268775009630976,A,A,Gaia fade ~0.4 mag; recurrent ZTF dimmings 0.5-1 mag
+4073309295212689664,B,B,Gaia dip in last epoch only; ZTF modest fade
+4083744824477140608,B,B,~0.5 mag dimming in Gaia and ZTF; unsteady faint baseline
+2699017269112400256,A,A,~0.8 mag Gaia fade all bands; recurrent ZTF dimmings
+3374042607415254016,B,B,~1 mag Gaia fade at end; faint and noisy; sparse ZTF
+4318452387689071360,A,A,recurrent weeks-long ~0.5-1 mag dimmings in ZTF; matching Gaia dip
+2163782602213395328,A,A,~0.7 mag dimming all bands confirmed by ZTF ~58750; flat baseline
+5615376376075806720,C,C,flat; outliers only; tiny ZTF dip
+6055847232492977408,B,A,~0.5 mag dimming all bands at Gaia end; steady baseline; no ZTF
+3106962986691393664,C,B,faint ~1 mag gradual G fade; noisy BP/ZTF
+3206183573113125632,C,C,artefact; G inconsistent with BP/RP
+1832649595894549120,A,A,~0.4 mag fade all Gaia bands; ZTF sustained drop
+2946310495198278400,C,B,gradual fade G ~0.4 BP ~0.7; noisy
+2241990009599974656,A,A,deep >2 mag long fade all bands; ZTF confirms and recovers
+2012896625841892736,C,C,short low-amplitude dip only
+2061184560884198784,A,A,~2.5 mag ~100 d dimming all bands; ZTF confirms
+5717209122952725120,B,B,faint Gaia dip; ZTF slow fade; noisy
+5653665086101880320,C,C,very faint; brightening; scatter
+2060691773531487744,B,A,~1 mag Gaia dip all bands early; ZTF dimming at end
+4202060453247077888,B,C,large-amplitude irregular variability; no steady baseline
+4536989016669854592,A,A,bright ~0.5 mag fade all bands; ZTF dim then recovery
+2216259719528247808,B,B,mild Gaia dimming; ZTF dimming episodes early
+3449619600737483136,B,B,faint Gaia fade; ZTF dim state ends with ~0.8 mag rise
+1852180250986741888,C,C,faint; low-amplitude wiggles; Gaia brightening
+3766457177792912256,C,C,very faint noise
+942110460882853376,C,C,artefact; G inconsistent with BP/RP; brightening
+418466188435084288,A,A,recurrent dimmings; Gaia early dip; ZTF long ~0.5 mag fade
+2007417828121323904,B,C,short dips only
+4322299059128223104,B,C,flat; minor scatter
+2011938745054564096,A,A,~1.2 mag Gaia dimming with recovery; recurrent ZTF dimmings
+2920433832635823744,A,A,~3 mag dimming all bands; ZTF confirms recovery
+4184605603070428032,A,A,~0.7 mag ZTF dimming ~1.5 yr in both bands; steady baseline
+4141918197992018432,B,B,~0.3-0.4 mag gradual fade; mild ZTF dip
+283619780299286656,C,C,faint; brightening trend; scatter

@@ -101,6 +101,7 @@ checked every candidate against independent ZTF photometry. <b>{len(G)} vetted n
 <li><b>Injection-recovery</b> into {R2.source_id.nunique()} real, ordinary DR4 light curves (dust-like chromatic trapezoids). The table gives the recovered fraction by G depth (rows, mag) and duration (columns, days) for events sampled by at least 3 Gaia epochs at full depth.
 {gtab}
 The control false-positive rate (no injection) is {fp:.4f} per star.</li>
+<li><b>Independent blind re-vetting:</b> a second vetter (a separate AI agent) graded a shuffled sample of 48 objects (16 per grade) without seeing the first grades. All 16 grade-A objects were rated A or B (15 A), and there was no A↔C confusion. Exact agreement is 75%, Cohen's κ = 0.63 (linear-weighted 0.72). Table: <a href="https://github.com/Frostbyrne/gaia-dr4-fading-stars/blob/master/catalog/blind_vetting_comparison.csv">blind_vetting_comparison.csv</a>.</li>
 <li><b>Systematics:</b> we found and removed a strong excess of synchronous "events" in the commissioning/EPSL weeks (t&nbsp;&lt;&nbsp;1730 d),
 synchronous same-start, same-end events among neighbouring stars, and crowded bulge and Magellanic Cloud fields. We also require RUWE&nbsp;&le;&nbsp;1.4 and ipd_frac_multi_peak&nbsp;&le;&nbsp;10.</li>
 <li><b>Independent confirmation:</b> a candidate is "ZTF-confirmed" when ZTF nightly medians are fainter than baseline by max(0.3 mag, 5&sigma;) on &ge;3
@@ -108,7 +109,7 @@ consecutive observed nights spanning &ge;5 days. Eclipses lasting hours cannot d
 <h2>Limitations</h2><ul><li>These are photometric candidates. Spectroscopy is needed to establish the occulter (disk, dust cloud, companion) and the host's evolutionary state.</li>
 <li>Stars with infrared excess (W1&minus;W2&nbsp;&gt;&nbsp;0.3) are probably young-star/disk "dippers". They are flagged, not removed.</li>
 <li>Gaia sampling is sparse (tens of visits in 5.5 yr), so durations are lower limits (resolved span), with upper limits set by the neighbouring bright epochs.</li>
-<li>Visual grades were assigned by an AI agent from the plots shown; treat them as triage, not truth.</li></ul>
+<li>Visual grades were assigned by an AI agent and checked by a blind second AI vetter (κ = 0.63). No human astronomer has reviewed them yet.</li></ul>
 <h2>Gallery: vetted new dimming stars</h2>
 {''.join(row(r) for r in G.itertuples())}
 <p>Data: ESA Gaia DR4 (CC BY-SA 3.0 IGO); ZTF via IRSA; SIMBAD (Harvard mirror); AAVSO VSX; AllWISE via IRSA.
