@@ -1,0 +1,32 @@
+name: halo-wb-stage2
+on:
+  workflow_dispatch:
+    inputs:
+      s1run: {description: 'stage-1 run id', required: true}
+jobs:
+  pairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow pandas numpy scipy
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.s1run }}
+          github-token: ${{ github.token }}
+          path: halo
+      - run: python wb/pairs.py wb_out halo/halo-*/halo_*.parquet | tee pairs.log
+      - run: python wb/macho.py wb_out_pairs.parquet wb_out_chance.parquet 200 wb_out | tee macho200.log
+      - run: python wb/macho.py wb_out_pairs.parquet wb_out_chance.parquet 250 wb_out | tee macho250.log
+      - run: mkdir -p catalog && python wb/mock_test.py 9000 40 | tee mock.log
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wb-results
+          path: |
+            wb_out_pairs.parquet
+            wb_out_chance.parquet
+            wb_out_macho_vt*.csv
+            catalog/macho_mock_coverage.csv
+            *.log
