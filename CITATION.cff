@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this catalogue or pipeline, please cite it as below, and cite Gaia DR4 and ZTF."
+title: "Gaia DR4 Fading Stars: an all-sky search of Gaia DR4 epoch photometry for long-duration stellar dimming events"
+authors:
+  - name: "Frostbyrne"
+type: dataset
+repository-code: "https://github.com/Frostbyrne/gaia-dr4-fading-stars"
+url: "https://frostbyrne.github.io/gaia-dr4-fading-stars/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-07"
+keywords: [Gaia DR4, stellar occultation, dipper stars, dimming events, ZTF, time-domain astronomy, catalogue]
+references:
+  - type: data
+    title: "Gaia Data Release 4"
+    authors: [{name: "Gaia Collaboration"}]
+    year: 2026
+  - type: data
+    title: "Zwicky Transient Facility light curves (IRSA)"
+    authors: [{name: "ZTF/IRSA"}]
+    doi: "10.26131/IRSA538"

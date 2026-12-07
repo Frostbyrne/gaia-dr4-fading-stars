@@ -6,10 +6,12 @@ Flags (any -> not Tier 1/2):
   cotemporal  >=3 other refined-sample sources within 2 deg whose strongest event starts AND ends within +-3 d
               (synchronous dimming of unrelated stars = scan/calibration/crowding systematic).
   blend       RUWE > 1.4 or ipd_frac_multi_peak > 10 (resolved/partially resolved neighbour) .
-  crowded     |b| < 3 deg and |l| < 30 deg or within the LMC/SMC disks (bulge/MC crowding systematics).
+  crowded     (|b|<3 & |l|<30) or (|b|<10 & |l|<20) [bulge], or within 8 deg of LMC / 4 deg of SMC centres.
+Tier 2 (Gaia-only, no ZTF coverage) additionally needs G<18, quiet rms<0.02 mag, >=5 visits in event, depth>=0.5.
 Known:        SIMBAD otype or VSX type indicates an established class (EB, YSO, LPV, RCB, Be, ...).
 IR excess:    AllWISE W1-W2 > 0.3 mag (warm dust) with S/N>5 in both.
-ZTF confirm:  98th-percentile ZTF dimming > 0.3 mag in g or r (catflags==0 points).
+ZTF confirm:  sustained dip: nightly-median ZTF mag fainter than baseline+max(0.3,5 sigma) on >=3 consecutive
+              observed nights spanning >=5 d (rejects hours-long eclipses), catflags==0, magerr<0.2.
 Usage: python classify.py strict_ok.csv events_all.csv gaia_attrs.csv xcheck.csv OUT.csv
 """
 import sys, numpy as np, pandas as pd
@@ -47,15 +49,15 @@ S = S.merge(X, on="source_id", how="left", suffixes=("", "_x"))
 S["flag_epsl"] = S.ev_start < 1730
 S["flag_cotemporal"] = S.n_cotemporal >= 3
 S["flag_blend"] = (S.ruwe > 1.4) | (S.ipd_frac_multi_peak > 10)
-lmc = np.hypot((S.ra - 80.9) * np.cos(np.radians(-69.75)), S.dec + 69.75) < 5
-smc = np.hypot((S.ra - 13.2) * np.cos(np.radians(-72.8)), S.dec + 72.8) < 3
+lmc = np.hypot((S.ra - 80.9) * np.cos(np.radians(-69.75)), S.dec + 69.75) < 8
+smc = np.hypot((S.ra - 13.2) * np.cos(np.radians(-72.8)), S.dec + 72.8) < 4
 lw = ((S.l + 180) % 360) - 180
-S["flag_crowded"] = ((S.b.abs() < 3) & (lw.abs() < 30)) | lmc | smc
+S["flag_crowded"] = ((S.b.abs() < 3) & (lw.abs() < 30)) | ((S.b.abs() < 10) & (lw.abs() < 20)) | lmc | smc
 S["any_flag"] = S[["flag_epsl", "flag_cotemporal", "flag_blend", "flag_crowded"]].any(axis=1)
 
 KNOWN_OT = ("EB*", "Y*O", "Y*?", "TT*", "Or*", "Ae*", "Em*", "Be*", "LP*", "Mi*", "C*", "S*", "RC*", "RCB",
             "Ce*", "RR*", "CV*", "No*", "BY*", "RS*", "WR*", "PN", "QSO", "AGN", "G", "SB*", "El*", "Pu*", "sg*",
-            "s*r", "AB*", "HB*", "V*?", "Ir*", "bL*", "WD*", "Sy*", "dS*", "gD*", "Ro*", "**")
+            "s*r", "AB*", "HB*", "V*?", "Ir*", "bL*", "WD*", "Sy*", "dS*", "gD*", "Ro*", "**", "SN*", "SN", "GiG", "GiC", "BiC", "EmG", "Sy1", "Sy2", "Bla", "BLL", "rG", "LSB", "IG", "PaG", "SBG", "H2G", "bCG", "LIN", "AG?", "Q?", "G?", "SN?", "ClG")
 GENERIC_VSX = ("", "VAR", "MISC", "RS", "nan")  # 'RS' here = Gaia DR3 automated rotation label, weak
 S["simbad_otype"] = S.simbad_otype.fillna("").astype(str)
 S["vsx_type"] = S.vsx_type.fillna("").astype(str)
@@ -77,8 +79,22 @@ def ztf_stats(sid, d=XD):
         m = s.mag.values; q = np.quantile(m, 0.5); b = m[m <= q]; base = np.median(b)
         sig = 1.4826 * np.median(np.abs(b - base)) + 0.01
         thr = max(0.3, 5 * sig); dip = m > base + thr
+        # nightly medians; sustained dip = >=3 consecutive observed nights dimmed spanning >=5 d
+        nt = pd.DataFrame(dict(n=np.floor(s.mjd.values), m=m)).groupby("n").m.median()
+        dn = (nt.values > base + thr); nn = nt.index.values
+        best_n, best_span, k = 0, 0.0, 0
+        while k < len(dn):
+            if dn[k]:
+                j = k
+                while j + 1 < len(dn) and dn[j + 1]: j += 1
+                if j - k + 1 > best_n or (nn[j] - nn[k]) > best_span:
+                    best_n = max(best_n, j - k + 1); best_span = max(best_span, nn[j] - nn[k])
+                k = j + 1
+            else:
+                k += 1
         nights = len(np.unique(np.floor(s.mjd.values[dip])))
-        if dip.sum() >= 3 and nights >= 2:
+        res["ztf_run_nights_" + fid] = best_n; res["ztf_run_span_" + fid] = best_span
+        if best_n >= 3 and best_span >= 5:
             bands.append(fid); res["ztf_ndip"] += int(dip.sum()); res["ztf_nights_dip"] = max(res["ztf_nights_dip"], nights)
             res["ztf_maxdip"] = np.nanmax([res["ztf_maxdip"], float(np.max(m - base))]); res["ztf_sig"] = sig
             res["ztf_last_mjd"] = np.nanmax([res["ztf_last_mjd"], float(s.mjd.values[dip].max())])
@@ -86,12 +102,12 @@ def ztf_stats(sid, d=XD):
     return res
 Z = pd.DataFrame([dict(source_id=s, **ztf_stats(s)) for s in S.source_id])
 S = S.merge(Z, on="source_id", how="left")
-# confirmed if dimming seen in >=2 ZTF bands, or in one band with >=3 nights
-S["ztf_confirm"] = (S.ztf_dip_bands.str.count(",") >= 1) | (S.ztf_nights_dip >= 3)
+# confirmed if a sustained (>=3 consecutive observed nights, >=5 d) dip is seen in any ZTF band
+S["ztf_confirm"] = S.ztf_dip_bands.fillna("").str.len() > 0
 deep = S.ev_depth >= 0.4
 S["tier"] = np.select(
     [~S.flag_blend & ~S.flag_crowded & ~S.known & deep & S.ztf_confirm,  # independent ZTF dimming overrides Gaia-systematics flags
-     ~S.any_flag & ~S.known & deep & ~S.ztf_cov,
+     ~S.any_flag & ~S.known & (S.ev_depth >= 0.5) & ~S.ztf_cov & (S.phot_g_mean_mag < 18) & (S.quiet_rms < 0.02) & (S.ev_nvisits >= 5),
      ~S.any_flag & ~S.known & deep & S.ztf_cov & ~S.ztf_confirm,
      ~S.any_flag & S.known],
     ["1_new_ztf_confirmed", "2_new_gaia_only", "3_new_ztf_quiet_after", "K_known_class"], "X_flagged_or_shallow")

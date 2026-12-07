@@ -57,6 +57,7 @@ def ztf(ra, dec):
 
 lc = pd.concat([pd.read_parquet(f) for f in glob.glob(lcs)])
 lc = lc[lc.source_id.isin(fin.source_id)]
+LCG = {k: v for k, v in lc.groupby("source_id")}
 import json, concurrent.futures as cf
 os.makedirs(od + "/meta", exist_ok=True)
 def fetch(r):
@@ -74,10 +75,12 @@ def fetch(r):
         json.dump(meta, open(mf, "w"))
     return r, z, meta
 rows = []
-with cf.ThreadPoolExecutor(12) as ex:
+with cf.ThreadPoolExecutor(6) as ex:
   for r, z, meta in ex.map(fetch, [r for _, r in fin.iterrows()]):
     sid = int(r.source_id)
-    g = lc[lc.source_id == sid].sort_values("g_obs_time")
+    if os.path.exists(f"{od}/plots/{sid}.png") and not os.environ.get("REPLOT"):
+        rows.append(dict(source_id=sid, **meta)); continue
+    g = LCG.get(sid, lc.iloc[:0]).sort_values("g_obs_time")
     fig, ax = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
     for band, c in (("g", "k"), ("bp", "b"), ("rp", "r")):
         f = g[band + "_flux"].to_numpy(float); t = g[band + "_obs_time"].to_numpy(float)

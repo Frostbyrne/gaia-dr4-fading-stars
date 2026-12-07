@@ -78,15 +78,16 @@ def analyse(g):
                                drp=float(np.nanmedian(drp)) if np.isfinite(drp).any() else np.nan,
                                n_bprp=int((np.isfinite(dbp) & np.isfinite(drp)).sum()),
                                max_lo=t[j] - t[i],  # resolved span (lower limit on duration)
+                               nvisits=int(1 + (np.diff(t[sl]) > 1.5).sum()),  # distinct Gaia visits (FoV pairs merged)
                                max_hi=(next_t - prev_t) if np.isfinite(prev_t) and np.isfinite(next_t) else np.inf))
             i = j + 1
         else:
             i += 1
     out["n_events"] = len(events)
-    long_ev = [e for e in events if e["max_lo"] > 1.5 and e["npt"] >= 3]
+    long_ev = [e for e in events if e["nvisits"] >= 3]
     out["n_long_events"] = len(long_ev)
     if events:
-        e = max(events, key=lambda e: (e["max_lo"] > 1.5, e["depth"] * np.sqrt(e["npt"])))
+        e = max(events, key=lambda e: (min(e["nvisits"], 3), e["depth"] * np.sqrt(e["npt"])))
         for k, v in e.items():
             out["ev_" + k] = v
     return out
@@ -102,7 +103,7 @@ def main():
             if r:
                 rows.append(r)
     R = pd.DataFrame(rows)
-    for c in ["ev_start","ev_end","ev_npt","ev_depth","ev_mean_depth","ev_dbp","ev_drp","ev_n_bprp","ev_max_lo","ev_max_hi"]:
+    for c in ["ev_start","ev_end","ev_npt","ev_depth","ev_mean_depth","ev_dbp","ev_drp","ev_n_bprp","ev_max_lo","ev_max_hi","ev_nvisits"]:
         if c not in R: R[c] = np.nan
     R["chroma"] = R.ev_dbp / R.ev_drp
     R["pass"] = ((R.n_long_events >= 1) & (R.ev_depth > 0.3) & (R.ev_dbp > 0.1) & (R.ev_drp > 0.1)
