@@ -1,0 +1,46 @@
+name: euclid-spe
+on:
+  workflow_dispatch:
+    inputs:
+      fgrun: {description: 'euclid-fg run id', required: true}
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.fgrun }}
+          github-token: ${{ github.token }}
+          path: fg
+      - run: python -c "import pyarrow.parquet as pq, pyarrow as pa, glob; t=pa.concat_tables([pq.read_table(f) for f in glob.glob('fg/*/*.parquet')]); pq.write_table(t,'fg_all.parquet'); print(t.num_rows)"
+      - uses: actions/upload-artifact@v7
+        with: {name: fg-all, path: fg_all.parquet}
+  sel:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        job: ["spe 0","spe 1","spe 2","spe 3","spe 4","spe 5","lin 0","lin 1","lin 2","lin 3","lin 4","lin 5","lin 6","lin 7","lin 8","lin 9","lin 10","lin 11"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow numpy
+      - uses: actions/download-artifact@v8
+        with: {name: fg-all}
+      - run: |
+          set -- ${{ matrix.job }}
+          if [ "$1" = spe ]; then T=spectro_z_spe_galaxy_candidates_wide; N=6; else T=spectro_line_features_spe_line_features_wide; N=12; fi
+          python eu/hats_select.py $T $2 $N out_$1_$2.parquet $1 fg_all.parquet
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sel-${{ strategy.job-index }}
+          path: out_*.parquet
