@@ -30,6 +30,7 @@ Everything is ready. You only need to log in, paste and upload, which takes abou
 - [ ] One figure, no table
 - [ ] AASTeX 7 (`aastex701`), aasjournalv7 bibliography
 - [ ] AI disclosure in the Acknowledgments (IOP/AAS template)
+- [ ] **Replace the placeholder `\email{REPLACE-WITH-YOUR-CONTACT-EMAIL@example.org}` in `rnaas.tex`** with the address you want published. AASTeX 7 refuses to compile without an author email, and I didn't put a personal address in a public repo.
 - [ ] The author name and affiliation are how you want them to appear (edit the `\author` / `\affiliation` lines if not)
 - [ ] After acceptance: add the RNAAS DOI to the repo README and CITATION.cff
 
