@@ -1,0 +1,43 @@
+name: stage2-extract
+on:
+  workflow_dispatch:
+    inputs:
+      s1run: {description: 'stage1 run id', required: true}
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow pandas
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.s1run }}
+          github-token: ${{ github.token }}
+          path: s1
+      - run: python src/refine.py refined s1/cand-*/cand_*.parquet && cat s1/idx-*/idx_*.tsv > epoch_index.tsv && wc -l epoch_index.tsv
+      - uses: actions/upload-artifact@v7
+        with:
+          name: refined
+          path: |
+            refined.parquet
+            refined.txt
+            epoch_index.tsv
+  extract:
+    needs: refine
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow numpy fsspec aiohttp
+      - uses: actions/download-artifact@v8
+        with: {name: refined}
+      - run: python src/extract_lc.py refined.txt epoch_index.tsv ${{ matrix.shard }} 20 lc_${{ matrix.shard }}.parquet
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lc-${{ matrix.shard }}
+          path: lc_*.parquet
