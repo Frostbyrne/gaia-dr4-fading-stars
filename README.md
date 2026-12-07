@@ -42,6 +42,9 @@ Long, deep, non-periodic dimming of ordinary stars is rare and physically rich. 
 * **Systematics found and removed.** There is a strong excess of synchronous "events" at the start of the mission (t < 1730 d, the Ecliptic Pole Scanning Law period) and in crowded bulge and Magellanic Cloud fields.
 * **Independent confirmation.** A candidate counts as ZTF-confirmed only if the dimming is *sustained*: nightly medians fainter than max(0.3 mag, 5σ) on ≥ 3 consecutive observed nights spanning ≥ 5 days. That rules out eclipses lasting hours.
 
+## Side study: DR4 long-period eclipsing-binary solutions
+Only 6 of the 94 DR4 long-period (P > 200 d), long-eclipse solutions whose predicted eclipses ZTF sampled show the eclipse out of sample (`src/ebcheck.py`, `catalog/dr4_longperiod_eb_ephemeris_test.csv`). No new ε Aur analogues were found.
+
 ## Outputs
 * `catalog/gold_new_dimming_events.csv`: vetted (grade A/B) new dimming stars with no prior variability classification in SIMBAD/VSX.
 * `catalog/all_candidates.csv`: every candidate that passed the event cuts, with all flags, cross-matches and tiers.
