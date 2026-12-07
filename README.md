@@ -7,9 +7,9 @@
 
 > **Result (v1.0, 7 Dec 2026):** we found **76 new long-duration dimming stars** (41 grade A, 35 grade B; visually vetted). None of them has a prior variability classification in SIMBAD, VSX or the ASAS-SN catalogue, and none has a Gaia Science Alert. Most are confirmed by independent ZTF photometry. The candidates came from 18,413 Gaia DR4 light curves pre-selected out of 403 million variability summaries.
 > Highlights:
-> * **Gaia DR4 728670102601913728**, a Sun-like dwarf ~0.7 kpc above the Galactic plane with warm dust (W2−W3 ≈ 2.1) and recurrent 2.5–3.5 mag occultations.
+> * **Gaia DR4 728670102601913728**, a Sun-like dwarf ~0.7 kpc above the Galactic plane with warm dust (W2−W3 ≈ 2.1) and recurrent occultations up to ~2.4 mag in Gaia G (~3.2 mag in ZTF r).
 > * **2241990009599974656**, a dusty M dwarf at only 144 pc that has been dimmed by ~2.5 mag for most of a decade.
-> * **420785642573832576**, an M dwarf that dropped by more than 4 mag in 2019.
+> * **420785642573832576**, an M dwarf that faded by ~3 mag in 2019.
 > * **5862234328699021056** and **5878712713779448448**, southern-sky occultations that only Gaia saw.
 >
 > **Physics:**
@@ -18,7 +18,7 @@
 > * The 144-pc M dwarf has A_W1/A_r = 0.14 ± 0.03 (2× ISM).
 > * Across the sample, 12 stars have a ≥3σ infrared response. 7 dim nearly grey into the mid-IR (A_W1/A_r = 0.3–0.75, 4–10× ISM), and 2 *brighten* in the mid-IR while fading in the optical (dust re-emission). See `catalog/extinction_law.csv` and `catalog/ir_extinction_best.csv`.
 >
-> Validation: Gaia17bpp is recovered. Injection-recovery into 2,500 real light curves in two sky fields gives a false-positive rate of 0/2,500 and 74–89% recovery of 1–2 mag, ~300-day events. Scan, crowding and blend systematics were identified and removed.
+> Validation: Gaia17bpp is recovered. Injection-recovery into 2,500 real light curves in two sky fields gives a false-positive rate of 0/2,500 and 72–88% recovery of 1–2 mag, ~300-day events (18–28% for 0.3–0.5 mag events). Scan, crowding and blend systematics were identified and removed.
 
 Website and gallery: **https://frostbyrne.github.io/gaia-dr4-fading-stars/**
 
@@ -75,3 +75,7 @@ These are photometric candidates. Spectroscopy is needed to identify the occulte
 ## Credits
 Gaia DR4 (ESA/Gaia/DPAC, CC BY-SA 3.0 IGO). ZTF via NASA/IPAC IRSA. SIMBAD (CDS; Harvard mirror). AAVSO VSX. AllWISE.
 This project was designed and run autonomously by an AI agent (Claude, Anthropic) in December 2026. Please cite via `CITATION.cff`. The repository is archived in Software Heritage as `swh:1:snp:23f7e3754869f0c4e8237b054e19a58a250e8e11`.
+
+## Corrections
+
+* **2026-12-07:** while preparing the RNAAS note, every number was re-derived from `catalog/`. Three figures in this README and on the site were overstated and are now corrected: injection recovery is 72–88% (not 74–89%); 420785642573832576 faded by ~3.0 mag (catalogue `ev_depth` 3.02; earlier text said >4 mag); 728670102601913728's dips reach ~2.4 mag in Gaia G and ~3.2 mag in ZTF r (earlier text said 2.5–3.5 mag). The catalogue itself was always correct.
