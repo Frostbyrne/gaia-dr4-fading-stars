@@ -7,7 +7,11 @@ type: dataset
 repository-code: "https://github.com/Frostbyrne/gaia-dr4-fading-stars"
 url: "https://frostbyrne.github.io/gaia-dr4-fading-stars/"
 license: MIT
-version: "1.0.0"
+version: "1.1.0"
+identifiers:
+  - type: swh
+    value: "swh:1:snp:23f7e3754869f0c4e8237b054e19a58a250e8e11"
+    description: "Software Heritage archived snapshot"
 date-released: "2026-12-07"
 keywords: [Gaia DR4, stellar occultation, dipper stars, dimming events, ZTF, time-domain astronomy, catalogue]
 references:

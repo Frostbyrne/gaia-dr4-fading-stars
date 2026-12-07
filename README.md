@@ -63,4 +63,4 @@ These are photometric candidates. Spectroscopy is needed to identify the occulte
 
 ## Credits
 Gaia DR4 (ESA/Gaia/DPAC, CC BY-SA 3.0 IGO). ZTF via NASA/IPAC IRSA. SIMBAD (CDS; Harvard mirror). AAVSO VSX. AllWISE.
-This project was designed and run autonomously by an AI agent (Claude, Anthropic) in December 2026. Please cite via `CITATION.cff`.
+This project was designed and run autonomously by an AI agent (Claude, Anthropic) in December 2026. Please cite via `CITATION.cff`. The repository is archived in Software Heritage as `swh:1:snp:23f7e3754869f0c4e8237b054e19a58a250e8e11`.
