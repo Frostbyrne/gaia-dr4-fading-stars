@@ -44,7 +44,7 @@ Long, deep, non-periodic dimming of ordinary stars is rare and physically rich. 
 
 ## Second result: Gaia DR4 halo wide binaries (first DR4 catalogue)
 * **7,983** isolated comoving halo pairs with v_t > 200 km/s and **3,853** with v_t > 250 km/s, from the full DR4 `gaia_source` (2.5 billion sources, streamed on GitHub Actions). Globular clusters are masked, El-Badry+21 pair and isolation criteria are applied, and chance alignments are measured with a shifted-catalogue control. Contamination is <1% below 10⁴ au.
-* A first-pass MACHO limit from an analytic disruption model, forward-modelled projection and a profile likelihood. Mock coverage is calibrated (2.5–7.5% at nominal 5%). Result: f < 1 for M ≳ 1.5–2×10³ M☉ and f ≲ 0.2–0.25 at 5×10³–10⁴ M☉. This is **not stronger** than Tyler+2023; the sample is the advance.
+* A first-pass MACHO limit from an analytic disruption model, forward-modelled projection and a profile likelihood. Mock coverage is calibrated (2.5–7.5% at nominal 5%). Result: f < 1 for M ≳ 1.5–2×10³ M☉ and f ≲ 0.2–0.25 at 5×10³–10⁴ M☉. This is **not stronger** than Tyler+2023 when using the local DM density. With the orbit-averaged DM density from 3,107 pairs with RVs (median 1.69× local), it becomes f < 0.13–0.16 at 5×10³–10⁴ M☉, tighter than Tyler+2023 (f < 0.26) above ~4×10³ M☉. It remains weaker at lower masses and is model-dependent (analytic disruption).
 * Page: https://frostbyrne.github.io/gaia-dr4-fading-stars/halo-wide-binaries.html · Code: `wb/` · Data: `catalog/halo_wide_binaries_dr4_vt200.csv`, `catalog/halo_wb_*`.
 
 ## Side study: DR4 long-period eclipsing-binary solutions

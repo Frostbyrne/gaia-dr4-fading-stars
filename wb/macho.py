@@ -18,7 +18,7 @@ Model (analytic, after Bahcall, Hut & Tremaine 1985 and Binney & Tremaine 2008, 
     counts as known background).
   * Exclusion: profile likelihood ratio vs f = 0 (Wilks, 1 dof): 2 dlnL > 3.84 excludes (M, f) at 95%.
 Robustness: repeat after removing the 1, 3 and 10 widest pairs (the Quinn et al. 2009 single-pair sensitivity).
-Usage: python macho.py pairs.parquet chance.parquet VTCUT OUTPREFIX
+Usage: python macho.py pairs.parquet chance.parquet VTCUT OUTPREFIX [RHO_ENHANCEMENT]
 """
 import sys, numpy as np, pandas as pd
 from scipy.optimize import minimize_scalar
@@ -27,7 +27,8 @@ P = pd.read_parquet(sys.argv[1]); C = pd.read_parquet(sys.argv[2]); vcut = float
 P, C = P[P.vt_mean > vcut], C[C.vt_mean > vcut]
 G = 4.30091e-3        # pc (km/s)^2 / Msun
 AU = 1 / 206265.0     # pc
-rho, sig, mb, T = 0.0105, 300.0, 1.2, 10e9 * 3.156e7 / 3.0857e13   # T in pc/(km/s): 1 pc/(km/s) = 0.978 Myr
+ENH = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0   # orbit-averaged DM density / local
+rho, sig, mb, T = 0.0105 * ENH, 300.0, 1.2, 10e9 * 3.156e7 / 3.0857e13   # T in pc/(km/s): 1 pc/(km/s) = 0.978 Myr
 edges = np.logspace(np.log10(100), np.log10(206265), 19)
 ctr = np.sqrt(edges[:-1] * edges[1:])
 AMAX = 3 * 206265.0                     # intrinsic a cut-off (~Galactic tidal radius, 3 pc)
@@ -90,5 +91,5 @@ res = base.rename(columns={"f_max_95": "f95_all"})
 for k in (1, 3, 10):
     Pk = P.sort_values("s_au").iloc[:-k] if len(P) > k else P
     r, _, _, _ = scan(Pk); res[f"f95_drop{k}widest"] = r.f_max_95.values
-res.to_csv(f"{pref}_macho_vt{int(vcut)}.csv", index=False)
+res.to_csv(f"{pref}_macho_vt{int(vcut)}_enh{ENH:g}.csv", index=False)
 print(res.round(4).to_string())
