@@ -42,6 +42,11 @@ Long, deep, non-periodic dimming of ordinary stars is rare and physically rich. 
 * **Systematics found and removed.** There is a strong excess of synchronous "events" at the start of the mission (t < 1730 d, the Ecliptic Pole Scanning Law period) and in crowded bulge and Magellanic Cloud fields.
 * **Independent confirmation.** A candidate counts as ZTF-confirmed only if the dimming is *sustained*: nightly medians fainter than max(0.3 mag, 5σ) on ≥ 3 consecutive observed nights spanning ≥ 5 days. That rules out eclipses lasting hours.
 
+## Second result: Gaia DR4 halo wide binaries (first DR4 catalogue)
+* **7,983** isolated comoving halo pairs with v_t > 200 km/s and **3,853** with v_t > 250 km/s, from the full DR4 `gaia_source` (2.5 billion sources, streamed on GitHub Actions). Globular clusters are masked, El-Badry+21 pair and isolation criteria are applied, and chance alignments are measured with a shifted-catalogue control. Contamination is <1% below 10⁴ au.
+* A first-pass MACHO limit from an analytic disruption model, forward-modelled projection and a profile likelihood. Mock coverage is calibrated (2.5–7.5% at nominal 5%). Result: f < 1 for M ≳ 1.5–2×10³ M☉ and f ≲ 0.2–0.25 at 5×10³–10⁴ M☉. This is **not stronger** than Tyler+2023; the sample is the advance.
+* Page: https://frostbyrne.github.io/gaia-dr4-fading-stars/halo-wide-binaries.html · Code: `wb/` · Data: `catalog/halo_wide_binaries_dr4_vt200.csv`, `catalog/halo_wb_*`.
+
 ## Side study: DR4 long-period eclipsing-binary solutions
 Only 6 of the 94 DR4 long-period (P > 200 d), long-eclipse solutions whose predicted eclipses ZTF sampled show the eclipse out of sample (`src/ebcheck.py`, `catalog/dr4_longperiod_eb_ephemeris_test.csv`). No new ε Aur analogues were found.
 
