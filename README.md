@@ -1,5 +1,8 @@
 # Gaia DR4 Fading Stars
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24943346.svg)](https://doi.org/10.5281/zenodo.24943346)
+
+
 **This is an all-sky, full-depth (G < 19) search of Gaia DR4 epoch photometry for long-duration stellar dimming events, the occultations and "dipper" episodes that hide a star behind dust or a disk for weeks to years. Every candidate was then checked against independent ZTF photometry.**
 
 > **Result (v1.0, 7 Dec 2026):** we found **76 new long-duration dimming stars** (41 grade A, 35 grade B; visually vetted). None of them has a prior variability classification in SIMBAD, VSX or the ASAS-SN catalogue, and none has a Gaia Science Alert. Most are confirmed by independent ZTF photometry. The candidates came from 18,413 Gaia DR4 light curves pre-selected out of 403 million variability summaries.

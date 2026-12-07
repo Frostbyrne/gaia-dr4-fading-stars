@@ -15,7 +15,7 @@ Everything is ready. You only need to log in, paste and upload, which takes abou
 - **Keywords (UAT):** Variable stars (1761); Occultation (1148); Circumstellar dust (236); Astronomy data analysis (1858)
 - **Subject area / editor:** Stellar astrophysics (any subject is fine; RNAAS is moderated by Chris Lintott)
 - **AI use question (if asked):** Yes. The disclosure is in the Acknowledgments, worded per the IOP Publishing / AAS policy template.
-- **Data availability:** https://github.com/Frostbyrne/gaia-dr4-fading-stars (Software Heritage swh:1:snp:23f7e3754869f0c4e8237b054e19a58a250e8e11). A Zenodo DOI will be added when it is minted.
+- **Data availability:** https://github.com/Frostbyrne/gaia-dr4-fading-stars (Zenodo DOI 10.5281/zenodo.24943346; Software Heritage swh:1:snp:23f7e3754869f0c4e8237b054e19a58a250e8e11)
 - **Cover note:**
   > This Research Note reports 76 new long-duration stellar dimming events from an all-sky search of Gaia DR4 epoch photometry, released on 2 December 2026, along with injection-recovery validation and a grey-extinction result. Several events may still be ongoing and could benefit from prompt follow-up. The analysis pipeline, catalogue and all validation outputs are public. As stated in the manuscript, the analysis and drafting were done with an AI assistant, and I have reviewed the results and take responsibility for the content.
 
