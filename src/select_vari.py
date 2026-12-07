@@ -6,6 +6,7 @@ import sys, os, io, time, urllib.request
 import pyarrow.parquet as pq, pyarrow as pa, pyarrow.compute as pc
 BASE = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Variability/VariSummary/"
 sizes, shard, nsh, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+MODE = sys.argv[5] if len(sys.argv) > 5 else "A"
 files = [l.split()[0][2:] for l in open(sizes) if l.strip()]
 mine = files[shard::nsh]
 tabs, nin = [], 0
@@ -19,8 +20,15 @@ def get(url):
 for i, f in enumerate(mine):
     t = pq.read_table(io.BytesIO(get(BASE + f)))
     nin += t.num_rows
-    m = pc.and_(pc.and_(pc.greater_equal(t["num_selected_g_fov"], 20), pc.greater(t["range_mag_g_fov"], 0.25)),
-                pc.greater(t["skewness_mag_g_fov"], 0.8))
+    if MODE == "A":
+        m = pc.and_(pc.and_(pc.greater_equal(t["num_selected_g_fov"], 20), pc.greater(t["range_mag_g_fov"], 0.25)),
+                    pc.greater(t["skewness_mag_g_fov"], 0.8))
+    else:  # pathway B: long, smooth, deep variations (any skew > -0.5), incl. Gaia LPV class
+        m = pc.greater_equal(t["num_selected_g_fov"], 30)
+        for c, op, v in (("range_mag_g_fov", pc.greater, 0.8), ("abbe_mag_g_fov", pc.less, 0.2),
+                         ("pearson_mag_g_bp", pc.greater, 0.5), ("pearson_mag_g_rp", pc.greater, 0.5),
+                         ("skewness_mag_g_fov", pc.greater, -0.5)):
+            m = pc.and_(m, op(t[c], v))
     m = pc.fill_null(m, False)
     s = t.filter(m)
     tabs.append(s)

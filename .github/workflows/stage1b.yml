@@ -1,0 +1,17 @@
+name: stage1b-select-long
+on: workflow_dispatch
+jobs:
+  vari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow
+      - run: python src/select_vari.py src/VariSummary.sizes ${{ matrix.shard }} 15 candB_${{ matrix.shard }}.parquet B
+      - uses: actions/upload-artifact@v7
+        with:
+          name: candB-${{ matrix.shard }}
+          path: "candB_*"
