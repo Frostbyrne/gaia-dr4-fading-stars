@@ -1,0 +1,17 @@
+name: halo-wb-stage1
+on: workflow_dispatch
+jobs:
+  sel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow fsspec aiohttp numpy
+      - run: python wb/select_halo.py src/GaiaSource.sizes ${{ matrix.shard }} 20 halo_${{ matrix.shard }}.parquet
+      - uses: actions/upload-artifact@v7
+        with:
+          name: halo-${{ matrix.shard }}
+          path: halo_*.parquet
