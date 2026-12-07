@@ -18,19 +18,22 @@ for lo, hi, f, g in idx:
     if b > a: need[(f, g)] = ids[a:b]
 keys = sorted(need)[shard::nsh]
 print("row groups total", len(need), "mine", len(keys), flush=True)
-fs = fsspec.filesystem("https", block_size=8 << 20)
-tabs = []
-for i, (f, g) in enumerate(keys):
+import concurrent.futures as cf
+def work(key):
+    f, g = key
+    fs = fsspec.filesystem("https", block_size=8 << 20)
     for k in range(6):
         try:
             with fs.open(BASE + f, "rb") as fh:
                 t = pq.ParquetFile(fh).read_row_group(g, columns=COLS)
-            break
+            return t.filter(pc.is_in(t["source_id"], value_set=pa.array(need[(f, g)])))
         except Exception as e:
             print("retry", f, g, e, flush=True); time.sleep(10 * (k + 1))
-    else:
-        print("FAILED", f, g, flush=True); continue
-    s = t.filter(pc.is_in(t["source_id"], value_set=pa.array(need[(f, g)])))
-    tabs.append(s)
-    print(i, len(keys), f, g, t.num_rows, s.num_rows, flush=True)
+    print("FAILED", f, g, flush=True)
+    return None
+tabs = []
+with cf.ThreadPoolExecutor(8) as ex:
+    for i, s in enumerate(ex.map(work, keys)):
+        if s is not None: tabs.append(s)
+        if i % 20 == 0: print(i, len(keys), flush=True)
 pq.write_table(pa.concat_tables(tabs) if tabs else pa.table({c: [] for c in COLS}), out)
