@@ -1,0 +1,26 @@
+name: euclid-slacs-pilot
+on:
+  workflow_dispatch:
+    inputs:
+      sperun: {description: 'euclid-spe run id (fg-all artifact)', required: true}
+      nmax: {description: 'partitions per job', required: true, default: '25'}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {shard: [0,1]}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow numpy pandas scipy
+      - uses: actions/download-artifact@v8
+        with:
+          name: fg-all
+          run-id: ${{ inputs.sperun }}
+          github-token: ${{ github.token }}
+      - run: python eu/slacs_scan.py fg_all.parquet ${{ matrix.shard }} 2 ${{ inputs.nmax }} pilot_${{ matrix.shard }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pilot-${{ matrix.shard }}
+          path: pilot_*
