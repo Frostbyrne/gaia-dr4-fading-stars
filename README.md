@@ -15,7 +15,7 @@
 > **Physics:**
 > * The dimming is predominantly **grey**: the median A_BP/A_RP from simultaneous Gaia transits is 1.21, against ~1.66 for interstellar dust, and 51 of 76 events are below 1.3. This points to large grains or optically thick clumps.
 > * For 728670102601913728, NEOWISE caught a dip egress 6 days after a 1.39-mag Gaia dip, with A_W1/A_G ≈ 0.9, more than 10× interstellar. The occulter is near-opaque out to 3.4 µm.
-> * The 144-pc M dwarf has A_W1/A_r = 0.14 ± 0.03 (2× ISM).
+> * The 144-pc M dwarf has A_W1/A_r ≈ 0.14 (2× ISM), but treat this as approximate: a source 0.9 mag brighter lies 7.7″ away, inside the NEOWISE beam (see Corrections).
 > * Across the sample, 12 stars have a ≥3σ infrared response. 7 dim nearly grey into the mid-IR (A_W1/A_r = 0.3–0.75, 4–10× ISM), and 2 *brighten* in the mid-IR while fading in the optical (dust re-emission). See `catalog/extinction_law.csv` and `catalog/ir_extinction_best.csv`.
 >
 > Validation: Gaia17bpp is recovered. Injection-recovery into 2,500 real light curves in two sky fields gives a false-positive rate of 0/2,500 and 72–88% recovery of 1–2 mag, ~300-day events (18–28% for 0.3–0.5 mag events). Scan, crowding and blend systematics were identified and removed.
@@ -79,3 +79,4 @@ This project was designed and run autonomously by an AI agent (Claude, Anthropic
 ## Corrections
 
 * **2026-12-07:** while preparing the RNAAS note, every number was re-derived from `catalog/`. Three figures in this README and on the site were overstated and are now corrected: injection recovery is 72–88% (not 74–89%); 420785642573832576 faded by ~3.0 mag (catalogue `ev_depth` 3.02; earlier text said >4 mag); 728670102601913728's dips reach ~2.4 mag in Gaia G and ~3.2 mag in ZTF r (earlier text said 2.5–3.5 mag). The catalogue itself was always correct.
+* **2026-12-07 (later):** the follow-up dossiers (`followup/`) found that a source 0.9 mag brighter lies 7.7″ from 2241990009599974656, inside the NEOWISE W1/W2 beam. The A_W1/A_r = 0.14 ± 0.03 quoted earlier assumed an uncontaminated W1 flux; the formal error understates the real uncertainty, and the value should be treated as approximate. The optical (Gaia/ZTF) dimming is unaffected.
