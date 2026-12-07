@@ -10,12 +10,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch AASTeX 7 from CTAN
-        run: |
-          mkdir -p /tmp/ctan && cd /tmp/ctan
-          curl -sSL -o aastex.zip https://mirrors.ctan.org/macros/latex/contrib/aastex.zip
-          unzip -q aastex.zip
-          cp aastex/aastex701.cls aastex/aasjournalv7.bst "$GITHUB_WORKSPACE/rnaas/"
       - uses: xu-cheng/latex-action@v3
         with:
           working_directory: rnaas
