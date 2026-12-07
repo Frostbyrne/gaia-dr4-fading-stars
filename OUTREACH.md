@@ -62,3 +62,5 @@ For each grade-A object in `catalog/gold_new_dimming_events.csv`, submit: name "
 | 2026-12-07 | zakamska@jhu.edu (ASASSN-24fw) | Gaia DR4: 76 new long-duration dimming stars | sent |
 
 | 2026-12-07 | Correction replies to AAVSO, Tzanidakis, Kenworthy, Zakamska | The 728670102601913728 dip depth (2.5-3.5 mag was overstated; actual ~2.4 G / ~3.2 ZTF r) and, for Tzanidakis, the recovery rate 72-88% | sent by monitor |
+
+| 2026-12-07 | Reply from Nadia Zakamska (JHU) | "very interesting", several events "most like ASASSN-24fw", doing additional analysis; asked what the owner's interest is | DRAFT reply left in Gmail for the user to edit and send (personal question) |
