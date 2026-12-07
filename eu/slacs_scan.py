@@ -28,13 +28,22 @@ files = [files[i] for i in rng.permutation(len(files))][shard::nsh][:nmax]   # r
 k = np.exp(-0.5 * (np.arange(-4, 5) / 1.2) ** 2); k /= np.sqrt(np.sum(k ** 2))
 HA, SII, OIII, HB = 6564.6, 6725.0, 5008.2, 4862.7
 
-def snr_filter(sig, var, good):
-    cont = median_filter(np.where(good, sig, np.nan), size=41, mode="nearest") if False else None
+kb = np.exp(-0.5 * (np.arange(-12, 13) / 4.0) ** 2); kb /= np.sqrt(np.sum(kb ** 2))
+def snr_filter(sig, var, good, lam=None):
     s = np.where(good, sig, 0.0)
-    c = median_filter(s, size=41, mode="nearest")
-    r = np.where(good, s - c, 0.0); w = np.where(good, 1.0 / np.maximum(var, 1e-30), 0.0)
+    c = median_filter(s, size=15, mode="nearest")
+    r = np.where(good, s - c, 0.0)
+    # noise: max of pipeline variance and robust local residual scatter (absorbs continuum mismatch)
+    mad = 1.4826 * median_filter(np.abs(r), size=31, mode="nearest")
+    v = np.maximum(var, mad ** 2)
+    w = np.where(good, 1.0 / np.maximum(v, 1e-30), 0.0)
     num = np.convolve(r * w, k, "same"); den = np.sqrt(np.convolve(w, k ** 2, "same"))
-    return np.where(den > 0, num / np.maximum(den, 1e-30), 0.0), r
+    snr = np.where(den > 0, num / np.maximum(den, 1e-30), 0.0)
+    numb = np.convolve(r * w, kb, "same"); denb = np.sqrt(np.convolve(w, kb ** 2, "same"))
+    snrb = np.where(denb > 0, numb / np.maximum(denb, 1e-30), 0.0)
+    snr = np.where(snr > 1.2 * snrb, snr, 0.0)          # narrow (line-like), not broad continuum structure
+    if lam is not None: snr = np.where((lam > 12300) & (lam < 18500), snr, 0.0)   # drop grism edges
+    return snr, r
 
 rows, negs, inj = [], 0, []
 nspec = 0
@@ -59,15 +68,18 @@ for fi, f in enumerate(files):
             if good.sum() < 100: continue
             nspec += 1
             zf = float(F.loc[rec["object_id"], "phz_pp_median_redshift"])
-            snr, r = snr_filter(sig, var, good)
+            snr, r = snr_filter(sig, var, good, lam)
             if nspec % 20 == 0:   # injection test
                 j = rng.integers(30, len(lam) - 30)
+                if not (12300 < lam[j] < 18500): j = int(np.searchsorted(lam, rng.uniform(12500, 18300)))
                 if good[j - 3:j + 4].all():
                     amp = rng.choice([4.0, 6.0, 8.0, 12.0]) * np.sqrt(np.median(var[good]))
                     sig2 = sig + amp * np.exp(-0.5 * ((np.arange(len(lam)) - j) / 1.2) ** 2)
-                    s2, _ = snr_filter(sig2, var, good)
+                    s2, _ = snr_filter(sig2, var, good, lam)
                     inj.append((amp / np.sqrt(np.median(var[good])), bool(s2[j - 2:j + 3].max() > 6)))
-            negs += int(np.sum((snr[1:-1] < -6) & (snr[1:-1] <= snr[:-2]) & (snr[1:-1] <= snr[2:])))
+            snrn, _ = snr_filter(-sig, var, good, lam)
+            negs += int(np.sum((snrn[1:-1] > 6) & (snrn[1:-1] >= snrn[:-2]) & (snrn[1:-1] >= snrn[2:])))
+            _unused = int(np.sum((snr[1:-1] < -6) & (snr[1:-1] <= snr[:-2]) & (snr[1:-1] <= snr[2:])))
             pk = np.where((snr[1:-1] > 6) & (snr[1:-1] >= snr[:-2]) & (snr[1:-1] >= snr[2:]))[0] + 1
             for p in pk:
                 zb = lam[p] / HA - 1
