@@ -1,0 +1,49 @@
+\documentclass{aastex701}
+\usepackage{graphicx}
+\shorttitle{Gaia DR4 Fading Stars}
+\shortauthors{Byrne}
+\begin{document}
+
+\title{Gaia DR4 Fading Stars: 76 New Long-duration Stellar Dimming Events from an All-sky Search of Gaia DR4 Epoch Photometry}
+
+\author{James Byrne}
+\affiliation{Independent researcher}
+
+\begin{abstract}
+Long, deep, non-periodic dimming of otherwise quiet stars reveals circumstellar disks and dust clouds, but few such events are known. We searched the Gaia Data Release 4 epoch photometry of 403 million sources to $G<19$ for dimming events lasting ${\gtrsim}100$\,d. After vetoes for scanning artifacts, blends and crowding, removal of known variables, and confirmation against ZTF where available, we report 76 visually vetted dimming stars (41 grade A, 35 grade B) with no prior variability classification. Injection--recovery into 2,500 real light curves gives no false positives and 72--88\% recovery of 1--2\,mag, ${\sim}300$\,d events, and the pipeline recovers Gaia17bpp. Simultaneous Gaia BP/RP photometry shows that the dimming is predominantly grey (median $A_{BP}/A_{RP}=1.21$, versus ${\approx}1.66$ for diffuse interstellar dust), and NEOWISE shows near-grey mid-infrared dimming in several stars, pointing to large grains or optically thick occulters.
+\end{abstract}
+
+\keywords{Variable stars (1761) --- Occultation (1148) --- Circumstellar dust (236) --- Astronomy data analysis (1858)}
+
+\section{Search}
+Deep, long, aperiodic dimming events such as those of $\epsilon$~Aur \citep{Kloppenborg2010}, Gaia17bpp \citep{Tzanidakis2023} and ASASSN-21qj \citep{Kenworthy2023} trace occulting disks and dust around stars and their companions. Gaia DR4 \citep{Gaia2016,GaiaDR4} provides $G$, BP and RP epoch photometry from 2014.6 to 2020.0 for the whole sky, which allows a systematic search.
+
+We streamed all 1,788 \texttt{vari\_summary} bulk files (403,061,676 sources) and kept 18,413 sources with dimming-skewed light curves or long, smooth, deep variability. An event is a run of consecutive $G$ epochs fainter than $\max(0.2\,\mathrm{mag},5\sigma)$ below a baseline set by the brightest 35\% of epochs, spanning at least three Gaia visits, with BP and RP each fainter by $>0.1$\,mag in the same transits, a quiet baseline (rms $<0.05$\,mag) and depth $>0.3$\,mag. We vetoed early-mission epochs ($t<1730$\,d in Gaia time), where synchronous spurious events cluster, as well as synchronous neighbours, likely blends (RUWE $>1.4$ or \texttt{ipd\_frac\_multi\_peak} $>10$) and crowded bulge and Magellanic fields. We removed sources already classified in SIMBAD, VSX or the ASAS-SN variable catalogue, or with a Gaia Science Alert. Where ZTF \citep{Bellm2019} covers a star, confirmation requires a sustained dip (at least three consecutive nights spanning at least 5\,d). Two vetters graded the final candidates, one of them blind to the first's grades.
+
+\section{Validation}
+The search recovers Gaia17bpp. Injecting events into 2,500 real DR4 light curves in two sky fields, one of them in the Galactic plane, produced no false positives among 12,500 null injections. Recovery is 72--88\% for 1--2\,mag events lasting ${\sim}300$\,d, 59--63\% for ${\sim}1000$\,d, and 18--28\% for 0.3--0.5\,mag, ${\sim}300$\,d events. Events shorter than ${\sim}100$\,d are excluded by design.
+
+\section{Results}
+We find 76 new dimming stars (41 grade A, 35 grade B). They include single deep occultations (Gaia DR4 420785642573832576, an M dwarf that faded by $>3$\,mag in 2019), decade-long events (2241990009599974656, a dusty M dwarf at 144\,pc that was ${\sim}2.5$\,mag faint for most of 2017--2024), recurrent occulters (728670102601913728, Figure~\ref{fig:1}a, a Sun-like dwarf ${\sim}0.7$\,kpc above the Galactic plane with a strong mid-infrared excess, W2$-$W3$\,\approx2.1$, and dips of up to ${\sim}2.5$\,mag) and southern events seen only by Gaia (5862234328699021056, 5878712713779448448).
+
+During the events, the median $A_{BP}/A_{RP}$ is 1.21, compared with ${\approx}1.66$ expected for diffuse interstellar dust, and 51 of the 76 events have $A_{BP}/A_{RP}<1.3$ (Figure~\ref{fig:1}b). Pairing each NEOWISE \citep{Mainzer2014} visit with contemporaneous ZTF $r$ or Gaia $G$ photometry gives a significant ($\ge3\sigma$) mid-infrared response for 12 stars. Seven dim nearly grey into the mid-infrared ($A_{W1}/A_r=0.3$--0.75, 4--10 times the interstellar value), and two brighten at 3.4--4.6\,$\mu$m while fading optically, consistent with re-emission from the occulting dust. For 728670102601913728, NEOWISE caught the egress of a dip six days after a 1.39\,mag Gaia dip, with $A_{W1}/A_G\approx0.9$: the occulter is close to opaque at 3.4\,$\mu$m. These colours point to large grains or optically thick clumps rather than interstellar-like dust.
+
+\textit{Limitations.} The search is insensitive to events shorter than ${\sim}100$\,d and incomplete for shallow events. Stars outside ZTF coverage rely on Gaia data alone. Several events may still be in progress and merit photometric and spectroscopic follow-up.
+
+The catalogue, light curves, injection tests and code are public at \url{https://github.com/Frostbyrne/gaia-dr4-fading-stars} (archived at Software Heritage, swh:1:snp:23f7e3754869f0c4e8237b054e19a58a250e8e11).
+
+\begin{figure}[ht!]
+\plotone{fig1.pdf}
+\caption{(a) Gaia DR4 epoch photometry of 728670102601913728 in $G$ (circles), BP (squares) and RP (triangles), relative to the out-of-event baseline; the star shows repeated dips of up to 2.5\,mag. (b) Distribution of $A_{BP}/A_{RP}$ during the events for all 76 stars. The solid line marks the median (1.21) and the dashed line the value for diffuse interstellar dust (${\approx}1.66$).\label{fig:1}}
+\end{figure}
+
+\begin{acknowledgments}
+This work uses data from the ESA mission Gaia, processed by the Gaia Data Processing and Analysis Consortium, and from ZTF, NEOWISE and AllWISE (via IRSA), SIMBAD, VSX and ASAS-SN.
+\textit{AI disclosure statement.} During the preparation of this work, the author used Claude (Anthropic; Claude Opus 5.5) to write and run the search pipeline, perform the injection tests and cross-matches, make the figure, and draft this manuscript. The author reviewed, validated and critically assessed all AI-assisted outputs and takes full responsibility for the content of the manuscript. The full pipeline and its outputs are public for verification.
+\end{acknowledgments}
+
+\facilities{Gaia, PO:1.2m (ZTF), NEOWISE, WISE}
+
+\bibliography{references}{}
+\bibliographystyle{aasjournalv7}
+\end{document}

@@ -1,0 +1,25 @@
+name: rnaas-pdf
+on:
+  workflow_dispatch:
+  push:
+    paths: ['rnaas/**']
+concurrency: { group: rnaas, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch AASTeX 7 from CTAN
+        run: |
+          mkdir -p /tmp/ctan && cd /tmp/ctan
+          curl -sSL -o aastex.zip https://mirrors.ctan.org/macros/latex/contrib/aastex.zip
+          unzip -q aastex.zip
+          cp aastex/aastex701.cls aastex/aasjournalv7.bst "$GITHUB_WORKSPACE/rnaas/"
+      - uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: rnaas
+          root_file: rnaas.tex
+          latexmk_use_lualatex: false
+      - uses: actions/upload-artifact@v4
+        with: { name: rnaas-pdf, path: rnaas/rnaas.pdf }
