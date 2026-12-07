@@ -60,3 +60,5 @@ For each grade-A object in `catalog/gold_new_dimming_events.csv`, submit: name "
 | 2026-12-07 | atzanida@uw.edu (Tzanidakis, Gaia17bpp) | 76 new long-duration dimming stars from Gaia DR4 | sent |
 | 2026-12-07 | kenworthy@strw.leidenuniv.nl (ASASSN-21qj) | Gaia DR4 search: 76 new long-duration dimming stars | sent |
 | 2026-12-07 | zakamska@jhu.edu (ASASSN-24fw) | Gaia DR4: 76 new long-duration dimming stars | sent |
+
+| 2026-12-07 | Correction replies to AAVSO, Tzanidakis, Kenworthy, Zakamska | The 728670102601913728 dip depth (2.5-3.5 mag was overstated; actual ~2.4 G / ~3.2 ZTF r) and, for Tzanidakis, the recovery rate 72-88% | sent by monitor |
