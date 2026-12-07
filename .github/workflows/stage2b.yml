@@ -5,6 +5,7 @@ on:
       refrun: {description: 'run id holding the refined artifact', required: true}
       shards: {description: 'JSON list of shard ids', required: true}
       nshards: {description: 'total shards', required: true, default: '20'}
+      candfile: {description: 'candidate list in repo (overrides refined.txt)', required: false, default: ''}
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -24,6 +25,7 @@ jobs:
           name: refined
           run-id: ${{ inputs.refrun }}
           github-token: ${{ github.token }}
+      - run: if [ -n "${{ inputs.candfile }}" ]; then cp ${{ inputs.candfile }} refined.txt; fi
       - run: python src/extract_lc.py refined.txt epoch_index.tsv ${{ matrix.shard }} ${{ inputs.nshards }} lc_${{ matrix.shard }}.parquet
       - uses: actions/upload-artifact@v7
         with:

@@ -74,7 +74,7 @@ def fetch(r):
         json.dump(meta, open(mf, "w"))
     return r, z, meta
 rows = []
-with cf.ThreadPoolExecutor(6) as ex:
+with cf.ThreadPoolExecutor(12) as ex:
   for r, z, meta in ex.map(fetch, [r for _, r in fin.iterrows()]):
     sid = int(r.source_id)
     g = lc[lc.source_id == sid].sort_values("g_obs_time")

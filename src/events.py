@@ -2,7 +2,7 @@
 
 For each source:
   * G-band (FoV) magnitudes from positive fluxes; BP/RP likewise.
-  * Baseline = median of the brightest 60% of G epochs; noise = 1.4826*MAD of those epochs.
+  * Baseline = median of the brightest 35% of G epochs; noise = 1.4826*MAD of those epochs.
   * A G epoch is "dimmed" if  dG > max(0.2 mag, 5 sigma).
   * Dimmed epochs are grouped into events: consecutive dimmed epochs (in time order) with no
     undimmed epoch between them.  Gaia visits come in clusters (FoV pairs ~1.8 h apart, revisits
@@ -30,7 +30,7 @@ def base_noise(m):
     m = m[np.isfinite(m)]
     if len(m) < 10:
         return np.nan, np.nan
-    q = np.quantile(m, 0.6)
+    q = np.quantile(m, 0.35)  # brightest 35%: robust even when an event covers >half the epochs
     b = m[m <= q]
     med = np.median(b)
     return med, 1.4826 * np.median(np.abs(b - med)) + 1e-4
@@ -106,7 +106,7 @@ def main():
         if c not in R: R[c] = np.nan
     R["chroma"] = R.ev_dbp / R.ev_drp
     R["pass"] = ((R.n_long_events >= 1) & (R.ev_depth > 0.3) & (R.ev_dbp > 0.1) & (R.ev_drp > 0.1)
-                 & (R.ev_n_bprp >= 2) & (R.f_dim < 0.4) & (R.quiet_rms < 0.05) & (R.bright_excursion < 0.3))
+                 & (R.ev_n_bprp >= 2) & (R.f_dim < 0.6) & (R.quiet_rms < 0.05) & (R.bright_excursion < 0.3))
     R.to_csv(outf, index=False)
     print(len(R), "analysed;", int(R["pass"].sum()), "pass")
 
