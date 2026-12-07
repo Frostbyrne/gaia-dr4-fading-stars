@@ -12,6 +12,7 @@ Nothing has been filed externally yet.
 | 2026-12-07 | Repo description, topics, README, CITATION.cff, LICENSE | GitHub | done |
 | 2026-12-07 | GitHub Pages site with gallery | https://frostbyrne.github.io/gaia-dr4-fading-stars/ | live (HTTP 200, verified) |
 | 2026-12-07 | v1.0 release with catalogue assets | https://github.com/Frostbyrne/gaia-dr4-fading-stars/releases/tag/v1.0 | published |
+| 2026-12-07 | v1.1 release (extinction law, NEOWISE IR, RNAAS tex) | https://github.com/Frostbyrne/gaia-dr4-fading-stars/releases/tag/v1.1 | published |
 | — | Items 1–5 below | external | DRAFT, needs an account |
 
 
