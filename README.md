@@ -13,6 +13,7 @@
 > * The dimming is predominantly **grey**: the median A_BP/A_RP from simultaneous Gaia transits is 1.21, against ~1.66 for interstellar dust, and 51 of 76 events are below 1.3. This points to large grains or optically thick clumps.
 > * For 728670102601913728, NEOWISE caught a dip egress 6 days after a 1.39-mag Gaia dip, with A_W1/A_G ≈ 0.9, more than 10× interstellar. The occulter is near-opaque out to 3.4 µm.
 > * The 144-pc M dwarf has A_W1/A_r = 0.14 ± 0.03 (2× ISM).
+> * Across the sample, 12 stars have a ≥3σ infrared response. 7 dim nearly grey into the mid-IR (A_W1/A_r = 0.3–0.75, 4–10× ISM), and 2 *brighten* in the mid-IR while fading in the optical (dust re-emission). See `catalog/extinction_law.csv` and `catalog/ir_extinction_best.csv`.
 >
 > Validation: Gaia17bpp is recovered. Injection-recovery into 2,500 real light curves in two sky fields gives a false-positive rate of 0/2,500 and 74–89% recovery of 1–2 mag, ~300-day events. Scan, crowding and blend systematics were identified and removed.
 
