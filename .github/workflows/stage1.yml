@@ -1,0 +1,27 @@
+name: stage1-select
+on: workflow_dispatch
+jobs:
+  vari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]}}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow
+      - run: python src/select_vari.py src/VariSummary.sizes ${{ matrix.shard }} 30 cand_${{ matrix.shard }}.parquet
+      - uses: actions/upload-artifact@v5
+        with: {name: cand-${{ matrix.shard }}, path: "cand_*"}
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: {fail-fast: false, matrix: {shard: [0,1,2,3]}}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow
+      - run: python src/index_epoch.py src/EpochPhotometry.sizes ${{ matrix.shard }} 4 idx_${{ matrix.shard }}.tsv
+      - uses: actions/upload-artifact@v5
+        with: {name: idx-${{ matrix.shard }}, path: "idx_*"}
