@@ -30,8 +30,11 @@ HA, SII, OIII, HB = 6564.6, 6725.0, 5008.2, 4862.7
 
 kb = np.exp(-0.5 * (np.arange(-12, 13) / 4.0) ** 2); kb /= np.sqrt(np.sum(kb ** 2))
 def snr_filter(sig, var, good, lam=None):
-    s = np.where(good, sig, 0.0)
+    idx = np.arange(len(sig))
+    s = np.interp(idx, idx[good], sig[good])                 # fill masked pixels by interpolation (no artificial steps)
     c = median_filter(s, size=15, mode="nearest")
+    # require clean neighbourhood: all pixels within +-4 good
+    clean = np.convolve((~good).astype(float), np.ones(9), "same") == 0
     r = np.where(good, s - c, 0.0)
     # noise: max of pipeline variance and robust local residual scatter (absorbs continuum mismatch)
     mad = 1.4826 * median_filter(np.abs(r), size=31, mode="nearest")
@@ -41,7 +44,7 @@ def snr_filter(sig, var, good, lam=None):
     snr = np.where(den > 0, num / np.maximum(den, 1e-30), 0.0)
     numb = np.convolve(r * w, kb, "same"); denb = np.sqrt(np.convolve(w, kb ** 2, "same"))
     snrb = np.where(denb > 0, numb / np.maximum(denb, 1e-30), 0.0)
-    snr = np.where(snr > 1.2 * snrb, snr, 0.0)          # narrow (line-like), not broad continuum structure
+    snr = np.where((snr > 1.2 * snrb) & clean, snr, 0.0)  # narrow (line-like), clean neighbourhood
     if lam is not None: snr = np.where((lam > 12300) & (lam < 18500), snr, 0.0)   # drop grism edges
     return snr, r
 
