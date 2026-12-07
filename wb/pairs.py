@@ -18,6 +18,17 @@ D = pd.concat([pd.read_parquet(f) for f in files]).drop_duplicates("source_id").
 D["plx"] = D.parallax - D.tentative_parallax_bias.fillna(0)
 D["pm"] = np.hypot(D.pmra, D.pmdec); D["vt"] = 4.74047 * D.pm / D.plx
 print("halo-velocity stars:", len(D), flush=True)
+# globular-cluster mask (Harris 2010, VII/202): drop stars within 1.5 deg of any cluster centre
+import os
+gcf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "harris_gc.tsv")
+G = pd.read_csv(gcf, sep="\t", header=None, names=["id", "ra", "dec"], comment="#")
+def _xyz(ra, dec):
+    ra, dec = np.radians(np.asarray(ra, float)), np.radians(np.asarray(dec, float))
+    return np.c_[np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)]
+_t = cKDTree(_xyz(G.ra, G.dec))
+near = _t.query_ball_point(_xyz(D.ra.values, D.dec.values), 2 * np.sin(np.radians(1.5) / 2))
+D = D[np.array([len(x) == 0 for x in near])].reset_index(drop=True)
+print("after globular-cluster mask:", len(D), flush=True)
 
 def xyz(ra, dec):
     ra, dec = np.radians(ra), np.radians(dec)
@@ -54,11 +65,17 @@ def search(A, B, same):
     P["vt_mean"] = 0.5 * (P.vt1 + P.vt2)
     return P
 
-P = search(D, D, True)
+def isolate(P):
+    # El-Badry+21 isolation: keep pairs whose components each appear in exactly one candidate pair
+    ids = pd.concat([P.source_id1, P.source_id2]).value_counts()
+    return P[(P.source_id1.map(ids) == 1) & (P.source_id2.map(ids) == 1)]
+P0 = search(D, D, True)
+P = isolate(P0)
+print("pairs before/after isolation:", len(P0), len(P), flush=True)
 P.to_parquet(pref + "_pairs.parquet")
 S = D.copy(); S["dec"] = S.dec + 0.5
 flip = S.dec > 90; S.loc[flip, "dec"] = 180 - S.loc[flip, "dec"]; S.loc[flip, "ra"] = (S.loc[flip, "ra"] + 180) % 360
-C = search(D, S, False)
+C = isolate(search(D, S, False))
 C.to_parquet(pref + "_chance.parquet")
 for vcut in (200, 250):
     p, c = P[P.vt_mean > vcut], C[C.vt_mean > vcut]
