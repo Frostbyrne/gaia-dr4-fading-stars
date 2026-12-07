@@ -4,7 +4,7 @@ jobs:
   vari:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: {fail-fast: false, matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]}}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -18,7 +18,7 @@ jobs:
   index:
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: {fail-fast: false, matrix: {shard: [0,1,2,3]}}
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {shard: [0,1,2,3]}}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

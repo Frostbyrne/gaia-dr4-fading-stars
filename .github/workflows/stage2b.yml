@@ -1,0 +1,31 @@
+name: stage2b-extract
+on:
+  workflow_dispatch:
+    inputs:
+      refrun: {description: 'run id holding the refined artifact', required: true}
+      shards: {description: 'JSON list of shard ids', required: true}
+      nshards: {description: 'total shards', required: true, default: '20'}
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q pyarrow numpy fsspec aiohttp
+      - uses: actions/download-artifact@v8
+        with:
+          name: refined
+          run-id: ${{ inputs.refrun }}
+          github-token: ${{ github.token }}
+      - run: python src/extract_lc.py refined.txt epoch_index.tsv ${{ matrix.shard }} ${{ inputs.nshards }} lc_${{ matrix.shard }}.parquet
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lc-${{ matrix.shard }}
+          path: lc_*.parquet
