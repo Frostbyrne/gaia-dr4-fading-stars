@@ -1,0 +1,36 @@
+{
+ "full": {
+  "watch_stars": 88,
+  "weeks": 19391,
+  "truth_dip_weeks": 2737,
+  "week_recall_dip": 0.9199853854585313,
+  "events": 301,
+  "events_flagged_within_2wk": 280,
+  "event_recall": 0.9302325581395349,
+  "watch_quiet_week_flag_rate": 0.05458148192626396,
+  "control_stars": 154,
+  "control_weeks": 38044,
+  "control_false_alarm_rate": 0.0006045631374198297,
+  "control_stars_ever_flagged": 5,
+  "passes": true
+ },
+ "causal": {
+  "watch_stars": 88,
+  "weeks": 19228,
+  "truth_dip_weeks": 2713,
+  "week_recall_dip": 0.7567268706229267,
+  "events": 299,
+  "events_flagged_within_2wk": 255,
+  "event_recall": 0.8528428093645485,
+  "watch_quiet_week_flag_rate": 0.08549803209203755,
+  "control_stars": 154,
+  "control_weeks": 37868,
+  "control_false_alarm_rate": 0.000607372979824654,
+  "control_stars_ever_flagged": 5,
+  "passes": true
+ },
+ "prereg_criteria": {
+  "event_recall_min": 0.8,
+  "false_alarm_max": 0.02
+ }
+}

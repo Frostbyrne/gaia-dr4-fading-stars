@@ -1,0 +1,24 @@
+name: dimming-stars-watch
+on:
+  schedule:
+    - cron: '17 7 * * 1'   # every Monday 07:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: watch, cancel-in-progress: false}
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy pandas matplotlib requests astropy
+      - run: python watch/run_watch.py
+      - run: |
+          git config user.name "dimming-stars-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/watch watch/history.csv watch/alerce_oids.csv
+          git diff --cached --quiet || git commit -m "watch: weekly update $(date -u +%F)"
+          git push
