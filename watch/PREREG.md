@@ -18,3 +18,7 @@
 * (2) False-alarm rate: the fraction of weeks flagged dip or entering for a control set of about 150 random Gaia DR4 field stars (14.5 < G < 18.5, Dec > −25°, |b| > 10°).
 * Both are reported with baselines from the full DR and with a strictly causal expanding-window baseline.
 * Success criteria, fixed in advance: event recall ≥ 80% and false-alarm rate ≤ 2% of weeks.
+
+## Additions after registration
+
+* 2026-12-09: added Gaia DR4 270948222325571968, a Boyajian-analogue candidate from a separate search (https://github.com/Frostbyrne/gaia-dr4-boyajian-analogues), listed as "Boyajian-analogue candidate (separate search)". Its baseline uses exactly the rule above, the ZTF DR r band over the full DR (583 nights, 2018-03 to 2025-10): b = 12.657, s = 0.017, T = 0.3. Pre-2017 epochs were not used because ZTF starts in 2018; the 20th-percentile (bright-side) baseline is robust to the 2019 dimming. Status rules for all stars are unchanged.

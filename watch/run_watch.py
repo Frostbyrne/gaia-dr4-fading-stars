@@ -134,6 +134,8 @@ open(OUT + "/feed.xml", "w").write("<?xml version='1.0' encoding='UTF-8'?><rss v
 badge = {"dip: deepening": "#c2410c", "dip: deep": "#b91c1c", "dip: recovering": "#1d4ed8", "entering? (early warning)": "#a16207",
          "quiet": "#15803d", "quiet (no ZTF alerts ever)": "#15803d", "no alerts in 14 d (likely quiet)": "#4d7c0f"}
 def b_(s): return f"<span style='background:{badge.get(s, '#52514e')};color:#fff;padding:0 .45em;border-radius:4px;white-space:nowrap'>{html.escape(s)}</span>"
+DOSSIER = (" · <a href='https://github.com/Frostbyrne/gaia-dr4-boyajian-analogues'>dossier</a>"
+           " (added from a separate Boyajian-analogue search; not part of the fading-stars catalogue)")
 order = {k: i for i, k in enumerate(["dip: deepening", "dip: deep", "entering? (early warning)", "dip: recovering"])}
 S["o"] = S.status.map(order).fillna(9)
 obs = S[S.status.isin(DIP | {"entering? (early warning)"})].sort_values(["o", "hours_up_lat40"], ascending=[True, False])
@@ -143,7 +145,9 @@ trs = "".join(f"<tr><td><a href='#{r.source_id}'>{r.source_id}</a></td><td>{r.ra
               for r in obs.itertuples())
 cards = "".join(f"<div class='card' id='{r.source_id}'><b>Gaia DR4 {r.source_id}</b> {b_(r.status)} "
                 f"<small>RA {r.ra:.5f} Dec {r.dec:+.5f} · Gaia G {r.gaia_g} · {html.escape(str(r.list))}"
-                f"{' · ' + html.escape(r.morph) if r.morph else ''}</small><br><img loading='lazy' src='plots/{r.source_id}.png'></div>"
+                f"{' · ' + html.escape(r.morph) if r.morph else ''}"
+                f"{DOSSIER if 'Boyajian' in str(r.list) else ''}"
+                f"</small><br><img loading='lazy' src='plots/{r.source_id}.png'></div>"
                 for r in S.sort_values(["o", "source_id"]).itertuples())
 V = json.load(open("watch/validation.json")) if os.path.exists("watch/validation.json") else None
 vtxt = ""

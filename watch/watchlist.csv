@@ -92,3 +92,4 @@ source_id,ra,dec,phot_g_mean_mag,bp_rp,grade,morph,note,list,simbad_id,vsx_name,
 254926276325948672,74.02938136233328,47.38300897782412,16.666695,2.29782,A,episodic dipper,Gaia dips 2017-2018; ZTF 0.5-1 mag dimming episodes 2019-2020 then quiescent,"vetted, previously catalogued",2MASS J04560704+4722588,AISV-ID J74.029+47.383,UXOR
 3334268775009630976,83.21290343651573,7.818773938281956,16.635305,1.9431219,A,recurrent dipper,ZTF recurrent 1-1.5 mag dips 2019-2025; Orion direction (probable YSO),"vetted, previously catalogued",,Gaia20bkx,YSO:
 4323255015764668672,291.635268990236,18.152067270375955,17.524946,2.3482208,B,frequent dips,Frequent short 1-2 mag ZTF dips (dipper-like),"vetted, previously catalogued",,MGAB-V2482,UXOR
+270948222325571968,68.24865,51.0552,12.73,1.306,cand,Boyajian-like irregular dips,Boyajian-analogue candidate from a separate search: https://github.com/Frostbyrne/gaia-dr4-boyajian-analogues,Boyajian-analogue candidate (separate search),,,
