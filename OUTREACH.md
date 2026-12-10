@@ -65,3 +65,4 @@ For each grade-A object in `catalog/gold_new_dimming_events.csv`, submit: name "
 
 | 2026-12-07 | Reply from Nadia Zakamska (JHU) | "very interesting", several events "most like ASASSN-24fw", doing additional analysis; asked what the owner's interest is | REPLIED 2026-12-07 by the monitor (user approved): explained the autonomous-agent experiment, offered help per object, no claim on follow-up. If she names objects, prepare light curves, SED and astrometric checks for them. |
 | 2026-12-07 | Follow-up to Zakamska: W1 contamination caveat for 2241990009599974656, plus the followup/ dossier link and top-3 summary | sent by monitor |
+| 2026-12-10 | AAVSO follow-up (same thread): 5 stars currently in dips per the 2026-12-08 Watch run (5613301567582015488 2.9 mag, plus four more), with Watch and DOI links | sent by monitor |
